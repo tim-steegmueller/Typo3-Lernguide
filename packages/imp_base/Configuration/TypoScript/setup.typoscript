@@ -4,6 +4,11 @@
 @import 'EXT:fluid_styled_content/Configuration/TypoScript/setup.typoscript'
 
 #---------------------------------
+# FCE (Flexible Content Elements)
+#---------------------------------
+@import 'EXT:imp_fce/Configuration/TypoScript/Setup/fce.typoscript'
+
+#---------------------------------
 # CONFIG
 #---------------------------------
 @import 'EXT:imp_base/Configuration/TypoScript/Setup/config.typoscript'
