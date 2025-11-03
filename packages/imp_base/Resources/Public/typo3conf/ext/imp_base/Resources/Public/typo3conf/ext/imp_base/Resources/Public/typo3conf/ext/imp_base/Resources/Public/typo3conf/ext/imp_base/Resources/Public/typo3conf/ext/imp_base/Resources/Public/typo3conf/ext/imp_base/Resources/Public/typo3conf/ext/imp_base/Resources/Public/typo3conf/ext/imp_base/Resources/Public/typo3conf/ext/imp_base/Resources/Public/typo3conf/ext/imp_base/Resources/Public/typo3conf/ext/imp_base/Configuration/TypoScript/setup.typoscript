@@ -1,0 +1,17 @@
+#---------------------------------
+# FLUID STYLED CONTENT (required for lib.contentElement)
+#---------------------------------
+@import 'EXT:fluid_styled_content/Configuration/TypoScript/setup.typoscript'
+
+#---------------------------------
+# CONFIG
+#---------------------------------
+@import 'EXT:imp_base/Configuration/TypoScript/Setup/config.typoscript'
+@import 'EXT:imp_base/Configuration/TypoScript/Setup/page.typoscript'
+
+
+
+#---------------------------------
+# LIBS
+#---------------------------------
+@import 'EXT:imp_container/Configuration/TypoScript/Container/Cols_2.typoscript'

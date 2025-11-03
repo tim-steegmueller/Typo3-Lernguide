@@ -1,0 +1,27 @@
+// Custom SCSS Variables
+// Diese werden in :root als CSS Custom Properties ausgegeben
+
+$primary: #206ea7;
+$primary-dark: #155080;
+$accent: #0f7d15;
+$text: #1a1a1a;
+$text-light: #666;
+$bg: #ffffff;
+$bg-light: #f8fafc;
+$shadow: 0 4px 6px rgba(0,0,0,0.1);
+$shadow-lg: 0 10px 25px rgba(0,0,0,0.15);
+$radius: 12px;
+
+// CSS Custom Properties
+:root {
+  --primary: #{$primary};
+  --primary-dark: #{$primary-dark};
+  --accent: #{$accent};
+  --text: #{$text};
+  --text-light: #{$text-light};
+  --bg: #{$bg};
+  --bg-light: #{$bg-light};
+  --shadow: #{$shadow};
+  --shadow-lg: #{$shadow-lg};
+  --radius: #{$radius};
+}

@@ -1,0 +1,313 @@
+page = PAGE
+page {
+
+    #------------------
+    # CHARSET / DOCTYPE
+    #------------------
+  config {
+
+      metaCharset = utf-8
+      forceCharset = utf-8
+      renderCharset = utf-8
+  }
+    #---------------
+
+    #---------------
+    # META
+    #---------------
+    meta{
+
+        keywords_field = keywords
+        description_field = description
+        viewport = width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0,
+        X-UA-Compatible = IE=edge, chrome=1
+    }
+
+
+    #-----------
+    #FAVICON
+    #-----------
+
+
+    shortcutIcon = EXT:imp_base/Resources/Public/Icons/fontawesome.svg
+
+
+    #-----------
+    #Hier definieren wir unser HTML Template
+    # dies wird durch die Wahl des Backend Layouts bzw Seiten template
+    #-----------
+
+
+    10 = FLUIDTEMPLATE
+    10{
+
+        #-----------
+
+    # PFADE ZU DEN TEMPLATE DATEIEN
+    #-----------
+
+        partialRootPaths.10 = EXT:imp_base/Resources/Private/Frontend/Partials
+        layoutRootPaths.10 = EXT:imp_base/Resources/Private/Frontend/Layouts
+        templateRootPaths.10 = EXT:imp_base/Resources/Private/Frontend/Templates
+
+        file.stdWrap.cObject = CASE
+        file.stdWrap.cObject {
+            key.data = levelfield:-1, backend_layout_next_level, slide
+            key.override.field = backend_layout
+
+            #-----------
+            #Das ist das Standard template das immer genommen wird wenn keine Auswahl getroffen wird
+            #-----------
+
+            default = TEXT
+            default.value = EXT:imp_base/Resources/Private/Frontend/Templates/Col1.html
+
+            #-----------
+            # Das ist Template Nr.1
+            #-----------
+
+            pagets__1 = TEXT
+            pagets__1.value = EXT:imp_base/Resources/Private/Frontend/Templates/Col1.html
+
+
+            #-----------
+            # Das ist Template Nr.2
+            #-----------
+
+            pagets__2 = TEXT
+            pagets__2.value = EXT:imp_base/Resources/Private/Frontend/Templates/Col2.html
+
+            #-----------
+            # Blog Template
+            #-----------
+
+            pagets__blog = TEXT
+            pagets__blog.value = EXT:imp_base/Resources/Private/Frontend/Templates/Blog.html
+
+            #-----------
+            # Kontakt Template
+            #-----------
+
+            pagets__kontakt = TEXT
+            pagets__kontakt.value = EXT:imp_base/Resources/Private/Frontend/Templates/Kontakt.html
+
+            #-----------
+            # Galerie Template
+            #-----------
+
+            pagets__galerie = TEXT
+            pagets__galerie.value = EXT:imp_base/Resources/Private/Frontend/Templates/Galerie.html
+
+            #-----------
+            # Team Template
+            #-----------
+
+            pagets__team = TEXT
+            pagets__team.value = EXT:imp_base/Resources/Private/Frontend/Templates/Team.html
+
+            #-----------
+            # Study Guide Template
+            #-----------
+
+            pagets__study_guide = TEXT
+            pagets__study_guide.value = EXT:imp_base/Resources/Private/Frontend/Templates/StudyGuide.html
+
+            #-----------
+            # Startseite Template
+            #-----------
+
+            pagets__startseite = TEXT
+            pagets__startseite.value = EXT:imp_base/Resources/Private/Frontend/Templates/Startseite.html
+
+            #-----------
+            # About/Team Template
+            #-----------
+
+            pagets__about = TEXT
+            pagets__about.value = EXT:imp_base/Resources/Private/Frontend/Templates/About.html
+
+        }
+
+        variables {
+            contentMain = CONTENT
+            contentMain {
+                table = tt_content
+                select {
+                    pidInList = this
+                    orderBy = sorting
+                    where = colPos = 0
+                }
+                # Use the default tt_content renderObj so CType mappings are applied
+                renderObj < tt_content
+            }
+
+            col1 < styles.content.get
+            col1.select.where = colPos = 0
+
+            col2 < styles.content.get
+            col2.select.where = colPos = 1
+
+            contentPos1 = CONTENT
+            contentPos1 {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 1
+                }
+            }
+
+            contentSecondary = CONTENT
+            contentSecondary {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 1
+                }
+            }
+
+            contentFeatures = CONTENT
+            contentFeatures {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 2
+                }
+            }
+
+            contentCTA = CONTENT
+            contentCTA {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 3
+                }
+            }
+
+            contentGrid = CONTENT
+            contentGrid {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 1
+                }
+            }
+
+            footerCol1 = CONTENT
+            footerCol1 {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 10
+                }
+            }
+
+            footerCol2 = CONTENT
+            footerCol2 {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 11
+                }
+            }
+
+            footerCol3 = CONTENT
+            footerCol3 {
+                table = tt_content
+                select {
+                    orderBy = sorting
+                    where = colPos = 12
+                }
+            }
+
+            contentDebug = CONTENT
+            contentDebug {
+                table = tt_content
+                select {
+                    pidInList = this
+                    orderBy = sorting
+                    # no where -> select all columns for debugging
+                }
+                renderObj < tt_content
+            }
+
+            contentDebugWrapped = CONTENT
+            contentDebugWrapped {
+                table = tt_content
+                select {
+                    pidInList = this
+                    orderBy = sorting
+                }
+                # Render each record wrapped with its uid for debugging
+                renderObj = COA
+                renderObj {
+                    10 = TEXT
+                    10.field = uid
+                    10.wrap = <div class="debug-ttcontent" data-uid="|">
+
+                    20 < tt_content
+
+                    30 = TEXT
+                    30.value = </div>
+                }
+            }
+        }
+
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\MenuProcessor
+            10{
+                special = directory
+                special.value = 1
+                as = menuMain
+            }
+            20 = TYPO3\CMS\Frontend\DataProcessing\DatabaseQueryProcessor
+            20 {
+                table = tt_content
+                pidInList.field = uid
+                as = sectionHeadings
+                where = {#CType}='fce_sectionheading' AND {#colPos}=0
+                orderBy = sorting
+                dataProcessing {
+                    10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+                    10 {
+                        fieldName = pi_flexform
+                        as = flexform
+                    }
+                }
+            }
+        }
+    }
+
+    includeCSS {
+        # Bootstrap via CDN (faster than npm import)
+        bootstrap = https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css
+        bootstrap-icons = https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css
+        # Main CSS - compiled from SCSS (custom styles)
+        main = EXT:imp_base/Resources/Public/Css/main.css
+        studyguide = EXT:imp_base/Resources/Public/Css/studyguide.css
+    }
+
+    includeJSFooter {
+        # Bootstrap JS for interactive components (dropdowns, modals, tooltips)
+        bootstrap = https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js
+        studyguide = EXT:imp_base/Resources/Public/Js/studyguide.js
+    }
+
+    # Temporary debug: render all fce_lernbox elements on current page
+    20 = CONTENT
+    20 {
+        table = tt_content
+        select {
+            pidInList = this
+            where = CType = 'fce_lernbox' AND deleted = 0 AND hidden = 0
+            orderBy = sorting
+        }
+        renderObj < tt_content
+    }
+
+    # TEMP DEBUG: render specific tt_content by UID (from anchor #c29)
+    25 = RECORDS
+    25 {
+        tables = tt_content
+        source = 29
+    }
+}

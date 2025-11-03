@@ -1,0 +1,16 @@
+{
+  "name": "impactmedia/imp_fce",
+  "description": "Impact flexible content elements (local dev)",
+  "type": "typo3-cms-extension",
+  "license": "proprietary",
+  "version": "0.0.1",
+  "require": {
+    "typo3/cms-core": "^11.5 || ^12.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "Imp\\ImpFce\\": "Classes/"
+    }
+  },
+  "extra": { "typo3/cms": { "extension-key": "imp_fce" }}
+}

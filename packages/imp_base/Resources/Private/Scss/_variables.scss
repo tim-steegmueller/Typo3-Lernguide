@@ -1,0 +1,41 @@
+// Custom SCSS Variables - Modern Professional Style
+// Better contrast, modern colors, readable on all backgrounds
+
+$primary: #2563eb; // Bright Blue - great contrast
+$primary-dark: #1e40af; // Darker blue for hover states
+$primary-light: #3b82f6; // Lighter blue for backgrounds
+$accent: #f97316; // Orange - vibrant accent
+$accent-dark: #ea580c; // Darker orange
+$success: #10b981; // Green for positive actions
+$warning: #f59e0b; // Amber for warnings
+$danger: #dc2626; // Red for danger/errors
+$text: #0f172a; // Very dark blue-gray
+$text-light: #64748b; // Medium gray
+$text-lighter: #94a3b8; // Light gray
+$bg: #ffffff; // White
+$bg-light: #f8fafc; // Very light blue-gray
+$bg-dark: #1e293b; // Dark blue-gray for dark sections
+$shadow: 0 4px 6px rgba(0,0,0,0.07);
+$shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+$radius: 12px; // Rounded corners
+
+// CSS Custom Properties
+:root {
+  --primary: #{$primary};
+  --primary-dark: #{$primary-dark};
+  --primary-light: #{$primary-light};
+  --accent: #{$accent};
+  --accent-dark: #{$accent-dark};
+  --success: #{$success};
+  --warning: #{$warning};
+  --danger: #{$danger};
+  --text: #{$text};
+  --text-light: #{$text-light};
+  --text-lighter: #{$text-lighter};
+  --bg: #{$bg};
+  --bg-light: #{$bg-light};
+  --bg-dark: #{$bg-dark};
+  --shadow: #{$shadow};
+  --shadow-lg: #{$shadow-lg};
+  --radius: #{$radius};
+}

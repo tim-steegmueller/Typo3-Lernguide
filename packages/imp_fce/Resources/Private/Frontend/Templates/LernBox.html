@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="lern-box glass-card mb-4" data-type="{flexform.type}">
+        <div class="lern-box-header">
+            <f:if condition="{flexform.type} == 'info'">
+                <i class="bi bi-info-circle-fill text-info"></i>
+                <span class="lern-box-title">Info</span>
+            </f:if>
+            <f:if condition="{flexform.type} == 'tip'">
+                <i class="bi bi-lightbulb-fill text-warning"></i>
+                <span class="lern-box-title">Tipp</span>
+            </f:if>
+            <f:if condition="{flexform.type} == 'warning'">
+                <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                <span class="lern-box-title">Achtung</span>
+            </f:if>
+            <f:if condition="{flexform.type} == 'success'">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <span class="lern-box-title">Best Practice</span>
+            </f:if>
+            <f:if condition="{data.header}">
+                <span class="ms-2">{data.header}</span>
+            </f:if>
+        </div>
+        <div class="lern-box-body">
+            {data.bodytext -> f:format.raw()}
+        </div>
+    </div>
+</f:section>
+</html>

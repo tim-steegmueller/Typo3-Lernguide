@@ -1,0 +1,11 @@
+tt_content {
+    ce_cols_2 =< lib.contentElement
+    ce_cols_2 {
+        templateName = Cols_2
+        templateRootPaths.10 = EXT:imp_container/Resources/Private/Frontend/Template/
+
+        dataProcessing {
+            100 = B13\Container\DataProcessing\ContainerProcessor
+        }
+    }
+}

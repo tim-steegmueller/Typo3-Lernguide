@@ -1,0 +1,63 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default"/>
+<f:section name="Content">
+
+  <!-- About/Team Page with Split Layout -->
+  <section class="page-header bg-gradient">
+    <div class="container">
+      <div class="row align-items-center min-vh-50">
+        <div class="col-lg-6">
+          <h1 class="display-3 fw-bold mb-3">
+            <span class="gradient-text">{data.title}</span>
+          </h1>
+          <f:if condition="{data.subtitle}">
+            <p class="lead">{data.subtitle}</p>
+          </f:if>
+        </div>
+        <div class="col-lg-6 text-center">
+          <f:if condition="{data.media}">
+            <f:image src="{data.media.uid}" alt="{data.title}" class="img-fluid rounded-3 shadow-lg" />
+          </f:if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="section py-5">
+    <div class="container">
+      {contentMain -> f:format.raw()}
+    </div>
+  </section>
+
+  <!-- Team/Features Grid -->
+  <f:if condition="{contentGrid}">
+    <section class="section section--light py-5">
+      <div class="container">
+        <div class="row g-4">
+          {contentGrid -> f:format.raw()}
+        </div>
+      </div>
+    </section>
+  </f:if>
+
+  <!-- CTA Section -->
+  <f:if condition="{contentCTA}">
+    <section class="section py-5">
+      <div class="container">
+        <div class="glass-card text-center p-5">
+          {contentCTA -> f:format.raw()}
+        </div>
+      </div>
+    </section>
+  </f:if>
+
+</f:section>
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,12 @@
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<div class="sidemenu">
+    <f:if condition="{contentPos1}">
+        {contentPos1 -> f:format.raw()}
+    </f:if>
+</div>
+
+</html>

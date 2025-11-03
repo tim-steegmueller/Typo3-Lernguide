@@ -1,0 +1,35 @@
+# TYPO3 common ignores
+/public/typo3/sysext/
+/vendor/
+/node_modules/
+/.Build/
+/.sass-cache/
+/.DS_Store
+/.idea/
+/.vscode/
+/.phpunit.result.cache
+/.env
+/public/typo3conf/LocalConfiguration.php
+/public/typo3conf/AdditionalConfiguration.php
+/var/
+/typo3temp/
+/public/uploads/
+/public/fileadmin/_processed_/
+
+# composer
+composer.lock
+
+# OS
+Thumbs.db
+.DS_Store
+
+# logs
+var/log/
+
+# npm
+package-lock.json
+
+# Other
+*.log
+*.cache
+*.tmp

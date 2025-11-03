@@ -1,0 +1,46 @@
+mod.web_layout {
+    BackendLayouts {
+        1 {
+            title = 1 Spalte
+            config {
+                backend_layout {
+                    colCount = 1
+                    rowCount = 1
+                    rows {
+                        1 {
+                            columns {
+                                1 {
+                                    name = Inhalt
+                                    colPos = 0
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        2 {
+            title = 2 Spalten
+            config {
+                backend_layout {
+                    colCount = 2
+                    rowCount = 1
+                    rows {
+                        1 {
+                            columns {
+                                1 {
+                                    name = Spalte 1
+                                    colPos = 0
+                                }
+                                2 {
+                                    name = Spalte 2
+                                    colPos = 1
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    }

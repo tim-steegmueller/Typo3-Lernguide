@@ -1,0 +1,21 @@
+{
+  "name": "impactmedia/imp_base",
+  "description": "Our site package for Typo3 Testseite",
+  "type": "typo3-cms-extension",
+  "license": [
+    "GPL-2.0-or-later"
+  ],
+  "version": "0.1",
+  "authors": [
+    {
+      "name": "Tim Steegmüller",
+      "email": "tim.steegmueller@impactmedia.de"
+    }
+  ],
+  "require": {},
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "imp_base"
+    }
+  }
+}

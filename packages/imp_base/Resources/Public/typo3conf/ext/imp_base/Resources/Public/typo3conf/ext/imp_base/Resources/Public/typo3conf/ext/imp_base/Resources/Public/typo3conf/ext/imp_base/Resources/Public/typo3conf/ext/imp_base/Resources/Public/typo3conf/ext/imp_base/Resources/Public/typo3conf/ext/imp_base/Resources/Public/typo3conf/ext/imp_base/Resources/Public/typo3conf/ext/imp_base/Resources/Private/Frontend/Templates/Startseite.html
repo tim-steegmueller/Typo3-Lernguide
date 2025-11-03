@@ -1,0 +1,73 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default"/>
+<f:section name="Content">
+  
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="container">
+      <h1>Hi, ich bin Tim 👋</h1>
+      <p>Full-Stack Developer & TYPO3 Experte bei impact.media. Ich entwickle moderne Webanwendungen mit Leidenschaft für Clean Code und UX.</p>
+      <a href="#portfolio" class="btn">Projekte ansehen</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="section">
+    <div class="container">
+      {contentMain -> f:format.raw()}
+    </div>
+  </div>
+
+  <!-- Portfolio Section -->
+  <div class="section" id="portfolio" style="background: #f8fafc;">
+    <div class="container">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 250px;"></div>
+          <div class="portfolio-item-content">
+            <h3>TYPO3 CMS</h3>
+            <p>Enterprise Content Management Systeme mit TYPO3 v11+</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); height: 250px;"></div>
+          <div class="portfolio-item-content">
+            <h3>E-Commerce</h3>
+            <p>Shopware & Custom Shop-Lösungen</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); height: 250px;"></div>
+          <div class="portfolio-item-content">
+            <h3>Web Apps</h3>
+            <p>React, Vue.js & moderne Frontend-Technologien</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills Section -->
+  <div class="section">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="row">
+        <div class="col">
+          <h3>💻 Backend</h3>
+          <p>PHP, TYPO3, Node.js, Python, Databases</p>
+        </div>
+        <div class="col">
+          <h3>🎨 Frontend</h3>
+          <p>HTML5, CSS3, JavaScript, React, Vue.js</p>
+        </div>
+        <div class="col">
+          <h3>🛠️ Tools</h3>
+          <p>Git, Docker, DDEV, CI/CD, Linux</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</f:section>
+</html>

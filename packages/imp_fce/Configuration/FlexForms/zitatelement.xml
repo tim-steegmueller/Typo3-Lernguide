@@ -1,0 +1,32 @@
+<T3DataStructure>
+    <sheets>
+        <General>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Allgemeine Einstellungen</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <bgimage>
+                        <label>Hintergrundbild</label>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <numIndex index="0">Dreieck</numIndex>
+                                    <numIndex index="1">triangle</numIndex>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <numIndex index="0">Zahn</numIndex>
+                                    <numIndex index="1">tooth</numIndex>
+                                </numIndex>
+                            </items>
+                            <default>triangle</default>
+                        </config>
+                    </bgimage>
+                </el>
+            </ROOT>
+        </General>
+    </sheets>
+</T3DataStructure>

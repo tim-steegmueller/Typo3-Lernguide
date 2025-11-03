@@ -1,0 +1,23 @@
+<T3DataStructure>
+    <sheets>
+        <General>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Section-Überschrift</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <anchorId>
+                        <label>Anker-ID (z. B. section-1)</label>
+                        <config>
+                            <type>input</type>
+                            <eval>trim,alphanum_x</eval>
+                            <max>64</max>
+                        </config>
+                    </anchorId>
+                </el>
+            </ROOT>
+        </General>
+    </sheets>
+</T3DataStructure>
+

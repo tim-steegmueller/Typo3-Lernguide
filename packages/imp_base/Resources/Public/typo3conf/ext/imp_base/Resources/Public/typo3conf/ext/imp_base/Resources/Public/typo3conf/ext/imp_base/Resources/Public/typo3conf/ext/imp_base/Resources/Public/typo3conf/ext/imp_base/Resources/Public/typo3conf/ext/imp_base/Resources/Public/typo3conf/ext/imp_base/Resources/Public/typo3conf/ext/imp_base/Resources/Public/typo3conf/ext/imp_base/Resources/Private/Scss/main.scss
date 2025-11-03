@@ -1,0 +1,14 @@
+// TYPO3 imp_base Main Stylesheet
+// Kombiniert Bootstrap SCSS, Tailwind CSS und Custom Styles
+
+// 1. Variables (Custom Properties)
+@import 'variables';
+
+// 2. Bootstrap SCSS
+@import 'bootstrap';
+
+// 3. Tailwind CSS
+@import 'tailwind';
+
+// 4. Custom Styles
+@import 'custom';

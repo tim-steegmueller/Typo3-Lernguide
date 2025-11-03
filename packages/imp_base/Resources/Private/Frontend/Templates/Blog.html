@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default"/>
+<f:section name="Content">
+
+  <f:render partial="Hero" arguments="{title: 'Blog', description: 'Interessante Artikel und Insights aus unserer Agentur'}"/>
+
+  <div class="container">
+    <div class="section" style="margin: 60px 0; max-width: 900px;">
+      <article>
+        <header style="margin-bottom: 40px;">
+          <h1 style="font-size: 2.5rem; margin: 0 0 20px 0; color: var(--primary);">{title}</h1>
+          <div style="display: flex; gap: 20px; color: #666; font-size: 0.95rem; border-bottom: 1px solid #eee; padding-bottom: 20px;">
+            <span>📅 {date}</span>
+            <span>👤 Admin</span>
+            <span>⏱️ 5 Min. Lesezeit</span>
+          </div>
+        </header>
+
+        <div style="color: #333; line-height: 1.8; font-size: 1.05rem;">
+          {col1 -> f:format.raw()}
+        </div>
+
+        <footer style="margin-top: 60px; padding-top: 30px; border-top: 2px solid #eee;">
+          <div style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+            <p style="margin: 0; color: #666;">
+              Gefallen dir unsere Blog-Artikel? Dann folge uns auf Social Media für mehr Insights.
+            </p>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+</f:section>
+</html>

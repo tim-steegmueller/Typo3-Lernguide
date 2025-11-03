@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:section name="SocialLinks">
+  <div style="margin-top: 30px;">
+    <h3 style="color: var(--primary); margin-bottom: 20px;">Folge uns</h3>
+    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+      <f:if condition="{whatsapp}">
+        <a href="https://wa.me/{whatsapp}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; background: #25D366; color: white; text-decoration: none; border-radius: 4px; font-weight: 600; transition: background 0.3s;">
+          💚 WhatsApp
+        </a>
+      </f:if>
+      <f:if condition="{linkedin}">
+        <a href="{linkedin}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; background: #0A66C2; color: white; text-decoration: none; border-radius: 4px; font-weight: 600; transition: background 0.3s;">
+          🔗 LinkedIn
+        </a>
+      </f:if>
+      <f:if condition="{instagram}">
+        <a href="{instagram}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; background: #E4405F; color: white; text-decoration: none; border-radius: 4px; font-weight: 600; transition: background 0.3s;">
+          📸 Instagram
+        </a>
+      </f:if>
+      <f:if condition="{twitter}">
+        <a href="{twitter}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; background: #1DA1F2; color: white; text-decoration: none; border-radius: 4px; font-weight: 600; transition: background 0.3s;">
+          🐦 Twitter
+        </a>
+      </f:if>
+    </div>
+  </div>
+</f:section>
+</html>

@@ -1,0 +1,26 @@
+<T3DataStructure>
+    <meta type="array">
+        <langDisable>1</langDisable>
+    </meta>
+    <sheets>
+        <general>
+            <ROOT type="array">
+                <TCEforms>
+                    <sheetTitle>Einstellungen</sheetTitle>
+                </TCEforms>
+                <el type="array">
+                    <showBgImage>
+                        <TCEforms>
+                            <label>
+                                Hintergrundbild anzeigen ?
+                            </label>
+                            <config>
+                                <type>check</type>
+                            </config>
+                        </TCEforms>
+                    </showBgImage>
+                </el>
+            </ROOT>
+        </general>
+    </sheets>
+</T3DataStructure>

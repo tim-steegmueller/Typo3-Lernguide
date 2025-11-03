@@ -1,0 +1,16 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">Portfolio</a>
+    <ul class="navbar-nav">
+      <f:for each="{menuMain}" as="menuItem">
+        <li>
+          <a class="nav-link{f:if(condition: menuItem.active, then: ' active')}" href="{menuItem.link}">
+            {menuItem.title}
+          </a>
+        </li>
+      </f:for>
+    </ul>
+  </div>
+</nav>
+</html>

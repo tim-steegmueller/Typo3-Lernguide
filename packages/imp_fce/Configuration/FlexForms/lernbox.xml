@@ -1,0 +1,41 @@
+<T3DataStructure>
+    <sheets>
+        <General>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Lernbox Einstellungen</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <type>
+                        <label>Box-Typ</label>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <numIndex index="0">Info</numIndex>
+                                    <numIndex index="1">info</numIndex>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <numIndex index="0">Tipp</numIndex>
+                                    <numIndex index="1">tip</numIndex>
+                                </numIndex>
+                                <numIndex index="2" type="array">
+                                    <numIndex index="0">Achtung</numIndex>
+                                    <numIndex index="1">warning</numIndex>
+                                </numIndex>
+                                <numIndex index="3" type="array">
+                                    <numIndex index="0">Best Practice</numIndex>
+                                    <numIndex index="1">success</numIndex>
+                                </numIndex>
+                            </items>
+                            <default>info</default>
+                        </config>
+                    </type>
+                </el>
+            </ROOT>
+        </General>
+    </sheets>
+</T3DataStructure>
+

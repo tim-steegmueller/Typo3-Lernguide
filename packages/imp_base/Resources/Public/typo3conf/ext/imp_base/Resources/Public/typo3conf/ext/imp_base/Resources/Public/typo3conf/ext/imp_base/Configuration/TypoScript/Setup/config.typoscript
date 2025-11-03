@@ -1,0 +1,4 @@
+config {
+  BaseURL = https://typo3.ddev.site/
+  contentObjectExceptionHandler = 0
+}

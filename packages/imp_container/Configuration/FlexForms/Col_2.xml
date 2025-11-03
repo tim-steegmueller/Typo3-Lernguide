@@ -1,0 +1,98 @@
+<T3DataStructure>
+  <sheets>
+    <cols_xs>
+      <ROOT type="array">
+        <TCEforms><sheetTitle>Spalten (sehr klein)</sheetTitle></TCEforms>
+        <el type="array">
+          <width_column_xs_1>
+            <TCEforms>
+              <label>Breite Spalte 1</label>
+              <config>
+                <type>select</type>
+                <items>
+                  <numIndex index="0">1/12 [col-1]</numIndex>
+                  <numIndex index="1">2/12 [col-2]</numIndex>
+                  <numIndex index="2">3/12 [col-3]</numIndex>
+                  <numIndex index="3">4/12 [col-4]</numIndex>
+                  <numIndex index="4">5/12 [col-5]</numIndex>
+                  <numIndex index="5">6/12 [col-6]</numIndex>
+                  <numIndex index="6">7/12 [col-7]</numIndex>
+                  <numIndex index="7">8/12 [col-8]</numIndex>
+                  <numIndex index="8">9/12 [col-9]</numIndex>
+                  <numIndex index="9">10/12 [col-10]</numIndex>
+                  <numIndex index="10">11/12 [col-11]</numIndex>
+                  <numIndex index="11">12/12 [col-12]</numIndex>
+                </items>
+                <default>col-12</default>
+              </config>
+            </TCEforms>
+          </width_column_xs_1>
+          <width_column_xs_2>
+            <TCEforms>
+              <label>Breite Spalte 2</label>
+              <config>
+                <type>select</type>
+                <items>
+                  <numIndex index="0">1/12 [col-1]</numIndex>
+                  <numIndex index="1">2/12 [col-2]</numIndex>
+                  <numIndex index="2">3/12 [col-3]</numIndex>
+                  <numIndex index="3">4/12 [col-4]</numIndex>
+                  <numIndex index="4">5/12 [col-5]</numIndex>
+                  <numIndex index="5">6/12 [col-6]</numIndex>
+                  <numIndex index="6">7/12 [col-7]</numIndex>
+                  <numIndex index="7">8/12 [col-8]</numIndex>
+                  <numIndex index="8">9/12 [col-9]</numIndex>
+                  <numIndex index="9">10/12 [col-10]</numIndex>
+                  <numIndex index="10">11/12 [col-11]</numIndex>
+                  <numIndex index="11">12/12 [col-12]</numIndex>
+                </items>
+                <default>col-12</default>
+              </config>
+            </TCEforms>
+          </width_column_xs_2>
+        </el>
+      </ROOT>
+    </cols_xs>
+
+    <cols_sm>
+      <ROOT type="array">
+        <TCEforms><sheetTitle>Spalten (klein)</sheetTitle></TCEforms>
+        <el type="array">
+          <width_column_sm_1><TCEforms><label>Breite Spalte 1</label><config><type>select</type><items><numIndex index="0">6/12 [col-sm-6]</numIndex><numIndex index="1">12/12 [col-sm-12]</numIndex></items><default>col-sm-6</default></config></TCEforms></width_column_sm_1>
+          <width_column_sm_2><TCEforms><label>Breite Spalte 2</label><config><type>select</type><items><numIndex index="0">6/12 [col-sm-6]</numIndex><numIndex index="1">12/12 [col-sm-12]</numIndex></items><default>col-sm-6</default></config></TCEforms></width_column_sm_2>
+        </el>
+      </ROOT>
+    </cols_sm>
+
+    <cols_md>
+      <ROOT type="array">
+        <TCEforms><sheetTitle>Spalten (normal)</sheetTitle></TCEforms>
+        <el type="array">
+          <width_column_md_1><TCEforms><label>Breite Spalte 1</label><config><type>select</type><items><numIndex index="0">6/12 [col-md-6]</numIndex><numIndex index="1">12/12 [col-md-12]</numIndex></items><default>col-md-6</default></config></TCEforms></width_column_md_1>
+          <width_column_md_2><TCEforms><label>Breite Spalte 2</label><config><type>select</type><items><numIndex index="0">6/12 [col-md-6]</numIndex><numIndex index="1">12/12 [col-md-12]</numIndex></items><default>col-md-6</default></config></TCEforms></width_column_md_2>
+        </el>
+      </ROOT>
+    </cols_md>
+
+    <cols_lg>
+      <ROOT type="array">
+        <TCEforms><sheetTitle>Spalten (sehr groß)</sheetTitle></TCEforms>
+        <el type="array">
+          <width_column_lg_1><TCEforms><label>Breite Spalte 1</label><config><type>select</type><items><numIndex index="0">6/12 [col-lg-6]</numIndex><numIndex index="1">12/12 [col-lg-12]</numIndex></items><default>col-lg-6</default></config></TCEforms></width_column_lg_1>
+          <width_column_lg_2><TCEforms><label>Breite Spalte 2</label><config><type>select</type><items><numIndex index="0">6/12 [col-lg-6]</numIndex><numIndex index="1">12/12 [col-lg-12]</numIndex></items><default>col-lg-6</default></config></TCEforms></width_column_lg_2>
+        </el>
+      </ROOT>
+    </cols_lg>
+
+    <visibility>
+      <ROOT type="array">
+        <TCEforms><sheetTitle>Sichtbarkeit</sheetTitle></TCEforms>
+        <el type="array">
+          <visibility_col1><TCEforms><label>Spalte 1 ausblenden</label><config><type>check</type></config></TCEforms></visibility_col1>
+          <visibility_col2><TCEforms><label>Spalte 2 ausblenden</label><config><type>check</type></config></TCEforms></visibility_col2>
+          <classes><TCEforms><label>CSS Classes</label><config><type>input</type></config></TCEforms></classes>
+        </el>
+      </ROOT>
+    </visibility>
+  </sheets>
+</T3DataStructure>

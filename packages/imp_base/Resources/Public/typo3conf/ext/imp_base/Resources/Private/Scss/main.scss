@@ -1,0 +1,14 @@
+// TYPO3 imp_base Main Stylesheet
+// Custom Styles only - Bootstrap/Tailwind via CDN or disabled
+
+// 1. Variables (Custom Properties)
+@use 'variables';
+
+// 2. Bootstrap SCSS (disabled - use CDN or enable later)
+// @import 'bootstrap';
+
+// 3. Tailwind CSS (disabled - use CDN or enable later)
+// @import 'tailwind';
+
+// 4. Custom Styles
+@use 'custom';

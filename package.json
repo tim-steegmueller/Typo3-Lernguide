@@ -1,0 +1,33 @@
+{
+  "name": "typo3-imp-base",
+  "version": "1.0.0",
+  "description": "TYPO3 imp_base site package with Bootstrap SCSS and Tailwind",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "watch": "sass --watch packages/imp_base/Resources/Private/Scss:packages/imp_base/Resources/Public/Css",
+    "build": "sass packages/imp_base/Resources/Private/Scss:packages/imp_base/Resources/Public/Css --style=compressed --no-source-map",
+    "dev": "sass --watch packages/imp_base/Resources/Private/Scss:packages/imp_base/Resources/Public/Css"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0",
+    "babel-loader": "^9.1.3",
+    "css-loader": "^6.8.1",
+    "css-minimizer-webpack-plugin": "^5.0.1",
+    "mini-css-extract-plugin": "^2.7.6",
+    "postcss": "^8.4.0",
+    "postcss-loader": "^7.3.3",
+    "autoprefixer": "^10.4.0",
+    "sass": "^1.77.0",
+    "sass-loader": "^13.3.2",
+    "terser-webpack-plugin": "^5.3.9",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "@popperjs/core": "^2.11.8"
+  }
+}

@@ -1,0 +1,86 @@
+tt_content {
+    # Zitat Element (bestehend)
+    fce_zitatelement =< lib.contentElement
+    fce_zitatelement {
+        templateName = ZitatElement
+        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
+        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
+        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+
+        dataProcessing {
+            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
+
+    # Code Box
+    fce_codebox =< lib.contentElement
+    fce_codebox {
+        templateName = CodeBox
+        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
+        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
+        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+
+        dataProcessing {
+            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
+
+    # Lern Box
+    fce_lernbox =< lib.contentElement
+    fce_lernbox {
+        templateName = LernBox
+        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
+        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
+        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+
+        dataProcessing {
+            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
+
+    # Example Box
+    fce_examplebox =< lib.contentElement
+    fce_examplebox {
+        templateName = ExampleBox
+        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
+        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
+        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+    }
+
+    # Section Heading (H2 with Anchor)
+    fce_sectionheading =< lib.contentElement
+    fce_sectionheading {
+        templateName = SectionHeading
+        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
+        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
+        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+
+        dataProcessing {
+            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
+}
+
+# --- Assign FCE objects to tt_content so CType is rendered via lib.contentElement ---
+
+tt_content.fce_zitatelement =< fce_zitatelement
+tt_content.fce_codebox =< fce_codebox
+tt_content.fce_lernbox =< fce_lernbox
+tt_content.fce_examplebox =< fce_examplebox
+tt_content.fce_sectionheading =< fce_sectionheading

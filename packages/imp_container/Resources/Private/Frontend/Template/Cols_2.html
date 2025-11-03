@@ -1,0 +1,23 @@
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        data-namespace-typo3-fluid="true">
+
+<f:section name="Main">
+    <div class="row grid overflow-hidden" style="border: 3px solid red; padding: 20px;">
+        <h2 style="color: red;">CONTAINER HIER!</h2>
+        <div class="col-md-6" style="border: 2px solid blue;">
+            <h3>Spalte 1 (colPos 201)</h3>
+            <f:for each="{children.201}" as="record">
+                {record.renderedContent -> f:format.raw()}
+            </f:for>
+        </div>
+
+        <div class="col-md-6" style="border: 2px solid green;">
+            <h3>Spalte 2 (colPos 202)</h3>
+            <f:for each="{children.202}" as="record">
+                {record.renderedContent -> f:format.raw()}
+            </f:for>
+        </div>
+    </div>
+</f:section>
+</html>

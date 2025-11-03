@@ -1,0 +1,84 @@
+kend layouts are:
+
+
+            #-----------
+            #Das ist das Standard template
+            #-----------
+
+            default = TEXT
+            default.value = EXT:imp_base/Resources/Private/Frontend/Templates/Main.html
+
+            #-----------
+            #Template Nr.1
+            #-----------
+
+            pagets__1 = TEXT
+            pagets__1.value = EXT:imp_base/Resources/Private/Frontend/Templates/Startseite.html
+
+
+            #-----------
+            #Template Nr.2
+            #-----------
+
+            pagets__2 = TEXT
+            pagets__2.value = EXT:imp_base/Resources/Private/Frontend/Templates/Main.html
+
+More infos about TYPO3 site package in the official TYPO3 site package dokumention: Typo3 site package
+
+TYPO3 V11
+Backend Templates
+Introduction
+Backend templates are templates that structure the content of the page.
+
+The backend templates have access to the content that is displayed on the page via the variables that we define in the file imp_base/Configuration/TypoScript/Setup/page.typoscript
+
+Create a new Backend template
+In this section, we create two backend Templates. For the "Main" Template, paste the following:
+
+imp_base/Resources/Private/Frontend/Templates/Main.html
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<f:layout name="Default"/>
+
+<f:section name="Content">
+    {contentMain -> f:format.raw()}
+</f:section>
+
+</html>
+
+And for the "Startseite" template add the follwing code in Startseite.html:
+
+imp_base/Resources/Frontend/Templates/Startseite.html
+<html
+      xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+
+<f:layout name="Default"/>
+
+<f:section name="Content">
+    {contentMain -> f:format.raw()}
+</f:section>
+</html>
+With the code <f:layout name="Default"/> the template uses the default layout:
+
+<f:layout name="Default"/>
+
+<f:section name="Content">
+    {contentMain -> f:format.raw()}
+</f:section>
+What a default template is, is explained later.
+
+With this code:
+
+<f:section name="Content">
+{contentMain -> f:format.raw()}
+</f:section>
+a Fluid section is built with the name "Content" which is later rendered in the default layout.
+
+{contentMain -> f:format.raw()} sets the variable we have defined in the file imp_base/Configuration/TypoScript/Setup/page.typoscript at variables to display the content contained in the variable.
+

@@ -1,0 +1,16 @@
+{
+  "name": "impactmedia/imp_container",
+  "description": "Impact container extension (local dev)",
+  "type": "typo3-cms-extension",
+  "license": "proprietary",
+  "version": "0.0.1",
+  "require": {
+    "typo3/cms-core": "^11.5 || ^12.4",
+    "b13/container": "^2.0"
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "imp_container"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<section id="{id}" class="study-section" data-section="{id}">
+    <div class="section-header mb-4">
+        <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+                <div class="section-number bg-{color}">
+                    {number}
+                </div>
+                <h2 class="section-title mb-0">
+                    <i class="{icon}"></i> {title}
+                </h2>
+            </div>
+            <div class="form-check form-switch">
+                <input class="form-check-input progress-check" type="checkbox" id="check-{id}" data-section="{id}">
+                <label class="form-check-label" for="check-{id}">Erledigt</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-content">
+        {contentMain -> f:format.raw()}
+    </div>
+</section>
+
+</html>
+

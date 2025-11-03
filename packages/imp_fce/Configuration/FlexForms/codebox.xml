@@ -1,0 +1,50 @@
+<T3DataStructure>
+    <sheets>
+        <General>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Code Einstellungen</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <language>
+                        <label>Sprache</label>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <items type="array">
+                                <numIndex index="0" type="array">
+                                    <numIndex index="0">Auto</numIndex>
+                                    <numIndex index="1"></numIndex>
+                                </numIndex>
+                                <numIndex index="1" type="array">
+                                    <numIndex index="0">Bash</numIndex>
+                                    <numIndex index="1">bash</numIndex>
+                                </numIndex>
+                                <numIndex index="2" type="array">
+                                    <numIndex index="0">HTML</numIndex>
+                                    <numIndex index="1">html</numIndex>
+                                </numIndex>
+                                <numIndex index="3" type="array">
+                                    <numIndex index="0">PHP</numIndex>
+                                    <numIndex index="1">php</numIndex>
+                                </numIndex>
+                                <numIndex index="4" type="array">
+                                    <numIndex index="0">TypoScript</numIndex>
+                                    <numIndex index="1">typoscript</numIndex>
+                                </numIndex>
+                                <numIndex index="5" type="array">
+                                    <numIndex index="0">YAML</numIndex>
+                                    <numIndex index="1">yaml</numIndex>
+                                </numIndex>
+                            </items>
+                            <default></default>
+                        </config>
+                    </language>
+                </el>
+            </ROOT>
+        </General>
+    </sheets>
+    
+</T3DataStructure>
+

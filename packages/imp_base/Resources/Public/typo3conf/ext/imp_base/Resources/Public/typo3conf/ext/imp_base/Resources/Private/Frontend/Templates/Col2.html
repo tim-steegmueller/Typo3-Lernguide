@@ -1,0 +1,14 @@
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluid.typo3.org/schemas/fluid.master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<div style="float: left; width: 50%;">
+    <f:render section="Left" />
+</div>
+{col1 -> f:format.html()}
+
+<div style="float: right; width: 50%;"></div>
+{col2 -> f:format.html()}
+Col2
+</html>

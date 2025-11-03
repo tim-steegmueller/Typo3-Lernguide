@@ -1,0 +1,46 @@
+mod.wizards.newContentElement.wizardItems.fce {
+  header = FCE
+  elements {
+    fce_zitatelement {
+      iconIdentifier = zitat
+      title = Zitat
+      description = Element zur Einbindung eines Zitates
+      tt_content_defValues {
+        CType = fce_zitatelement
+      }
+    }
+    fce_codebox {
+      iconIdentifier = codebox
+      title = Code Box
+      description = Code-Block mit optionaler Sprache
+      tt_content_defValues {
+        CType = fce_codebox
+      }
+    }
+    fce_lernbox {
+      iconIdentifier = lernbox
+      title = Lern Box
+      description = Hinweis-/Info-/Tipp-Box
+      tt_content_defValues {
+        CType = fce_lernbox
+      }
+    }
+    fce_examplebox {
+      iconIdentifier = examplebox
+      title = Beispiel Box
+      description = Beispiel mit Titel und Inhalt
+      tt_content_defValues {
+        CType = fce_examplebox
+      }
+    }
+    fce_sectionheading {
+      iconIdentifier = sectionheading
+      title = Section Heading
+      description = H2-Überschrift mit Anker-ID
+      tt_content_defValues {
+        CType = fce_sectionheading
+      }
+    }
+  }
+  show := addToList(fce_zitatelement,fce_codebox,fce_lernbox,fce_examplebox,fce_sectionheading)
+}
