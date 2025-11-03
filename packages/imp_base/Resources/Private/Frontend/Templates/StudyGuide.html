@@ -5,18 +5,12 @@
     <div class="study-guide-wrapper">
         <div class="container">
             <h1>TYPO3 Study Guide</h1>
-            <p>Dein kompletter Spickzettel für TYPO3 11.5 LTS</p>
-            
-            <!-- Inhalt aus dem Backend -->
-            {contentMain -> f:format.raw()}
+            <p class="lead">Dein kompletter Spickzettel für TYPO3 11.5 LTS</p>
 
-            <!-- DEBUG: zeige alle tt_content Einträge der Seite -->
-            <h2>DEBUG: raw tt_content render</h2>
-            <div class="debug-content">{contentDebug -> f:format.raw()}</div>
-
-            <!-- DEBUG WRAPPED: zeigt jedes tt_content-Element mit data-uid -->
-            <h2>DEBUG: UIDs der tt_content Elemente</h2>
-            <div class="debug-uid-list">{contentDebugWrapped -> f:format.raw()}</div>
+            <!-- Inhalt aus dem Backend (FCEs wie LernBox, CodeBox, ExampleBox, etc.) -->
+            <div class="content-wrapper mt-5">
+                {contentMain -> f:format.raw()}
+            </div>
         </div>
     </div>
 </f:section>

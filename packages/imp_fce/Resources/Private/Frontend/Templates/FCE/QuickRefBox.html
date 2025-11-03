@@ -1,0 +1,24 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+    data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="quickref-box glass-card mb-4">
+        <f:if condition="{data.header}">
+            <div class="quickref-box-header">
+                <i class="bi bi-table"></i>
+                <span class="quickref-box-title">{data.header}</span>
+                <span class="badge bg-primary">Quick Reference</span>
+            </div>
+        </f:if>
+        <div class="quickref-box-body">
+            <div class="table-responsive">
+                <f:format.html>{data.bodytext}</f:format.html>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>
+

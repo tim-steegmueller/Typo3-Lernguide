@@ -1,0 +1,34 @@
+{namespace impbase=Imp\ImpBase\ViewHelpers}
+{namespace sms=SMS\SmsResponsiveImages\ViewHelpers}
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
+        v:schemaLocation="https://fluidtypo3.org/schemas/vhs-master.xsd"
+        data-namespace-typo3-fluid="true">
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div>
+        <f:if condition="{flexform.firstDay} != {flexform.lastDay}">
+            <p class="date-text">
+                {flexform.firstDay -> f:format.date(format: 'd.m.Y')}
+                -
+                {flexform.lastDay -> f:format.date(format: 'd.m.Y')}
+            </p>
+        </f:if>
+
+        <f:if condition="{flexform.firstDay} == {flexform.lastDay}">
+            am
+            <p class="date-text">{flexform.firstDay -> f:format.date(format: 'd.m.Y')}</p>
+        </f:if>
+
+        <f:if condition="{flexform.link}">
+            <a class="" href="{f:uri.typolink(parameter:'{flexform.link}')}">
+                <f:if condition="{flexform.linkText}">
+                    <p>{flexform.linkText}</p>
+                </f:if>
+            </a>
+        </f:if>
+    </div>
+</f:section>
+</html>

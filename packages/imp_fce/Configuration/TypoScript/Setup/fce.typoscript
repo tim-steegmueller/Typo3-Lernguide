@@ -1,17 +1,22 @@
+lib.contentElement {
+    templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
+    layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
+    partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+}
+
 tt_content {
-    # Zitat Element (bestehend)
+    # Zitat Element
     fce_zitatelement =< lib.contentElement
     fce_zitatelement {
-        templateName = ZitatElement
-        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
-        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
-        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+        templateName = FCE/ZitatElement
 
         dataProcessing {
-            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
             1 {
-                fieldName = pi_flexform
-                as = flexform
+                options {
+                    if.isTrue.field = pi_flexform
+                    fieldName = pi_flexform
+                }
             }
         }
     }
@@ -19,16 +24,15 @@ tt_content {
     # Code Box
     fce_codebox =< lib.contentElement
     fce_codebox {
-        templateName = CodeBox
-        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
-        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
-        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+        templateName = FCE/CodeBox
 
         dataProcessing {
-            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
             1 {
-                fieldName = pi_flexform
-                as = flexform
+                options {
+                    if.isTrue.field = pi_flexform
+                    fieldName = pi_flexform
+                }
             }
         }
     }
@@ -36,16 +40,15 @@ tt_content {
     # Lern Box
     fce_lernbox =< lib.contentElement
     fce_lernbox {
-        templateName = LernBox
-        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
-        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
-        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+        templateName = FCE/LernBox
 
         dataProcessing {
-            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
             1 {
-                fieldName = pi_flexform
-                as = flexform
+                options {
+                    if.isTrue.field = pi_flexform
+                    fieldName = pi_flexform
+                }
             }
         }
     }
@@ -53,34 +56,46 @@ tt_content {
     # Example Box
     fce_examplebox =< lib.contentElement
     fce_examplebox {
-        templateName = ExampleBox
-        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
-        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
-        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+        templateName = FCE/ExampleBox
     }
 
     # Section Heading (H2 with Anchor)
     fce_sectionheading =< lib.contentElement
     fce_sectionheading {
-        templateName = SectionHeading
-        templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
-        layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
-        partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+        templateName = FCE/SectionHeading
 
         dataProcessing {
-            1 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
             1 {
-                fieldName = pi_flexform
-                as = flexform
+                options {
+                    if.isTrue.field = pi_flexform
+                    fieldName = pi_flexform
+                }
             }
         }
     }
+
+    # Command Box
+    fce_commandbox =< lib.contentElement
+    fce_commandbox {
+        templateName = FCE/CommandBox
+    }
+
+    # Quick Reference Box
+    fce_quickrefbox =< lib.contentElement
+    fce_quickrefbox {
+        templateName = FCE/QuickRefBox
+    }
+
+    # Step by Step Box
+    fce_stepbystepbox =< lib.contentElement
+    fce_stepbystepbox {
+        templateName = FCE/StepByStepBox
+    }
+
+    # Comparison Box
+    fce_comparisonbox =< lib.contentElement
+    fce_comparisonbox {
+        templateName = FCE/ComparisonBox
+    }
 }
-
-# --- Assign FCE objects to tt_content so CType is rendered via lib.contentElement ---
-
-tt_content.fce_zitatelement =< fce_zitatelement
-tt_content.fce_codebox =< fce_codebox
-tt_content.fce_lernbox =< fce_lernbox
-tt_content.fce_examplebox =< fce_examplebox
-tt_content.fce_sectionheading =< fce_sectionheading

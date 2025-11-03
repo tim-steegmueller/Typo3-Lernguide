@@ -1,0 +1,31 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+    data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="command-box glass-card mb-4">
+        <f:if condition="{data.header}">
+            <div class="command-box-header">
+                <i class="bi bi-terminal-fill"></i>
+                <span class="command-box-title">{data.header}</span>
+            </div>
+        </f:if>
+        <div class="command-box-body">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">Terminal</span>
+                </div>
+                <div class="terminal-content">
+                    <pre><code>$ <f:format.raw>{data.bodytext}</f:format.raw></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>
+

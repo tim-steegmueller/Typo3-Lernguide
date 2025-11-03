@@ -33,6 +33,38 @@ mod.wizards.newContentElement.wizardItems.fce {
         CType = fce_examplebox
       }
     }
+    fce_commandbox {
+      iconIdentifier = codebox
+      title = Command Box
+      description = Liste mit Befehlen
+      tt_content_defValues {
+        CType = fce_commandbox
+      }
+    }
+    fce_quickrefbox {
+      iconIdentifier = examplebox
+      title = Quick Reference Box
+      description = Kurzübersicht (Tabelle)
+      tt_content_defValues {
+        CType = fce_quickrefbox
+      }
+    }
+    fce_stepbystepbox {
+      iconIdentifier = lernbox
+      title = Step by Step Box
+      description = Anleitung mit nummerierten Schritten
+      tt_content_defValues {
+        CType = fce_stepbystepbox
+      }
+    }
+    fce_comparisonbox {
+      iconIdentifier = examplebox
+      title = Comparison Box
+      description = Vorher/Nachher Vergleich
+      tt_content_defValues {
+        CType = fce_comparisonbox
+      }
+    }
     fce_sectionheading {
       iconIdentifier = sectionheading
       title = Section Heading
@@ -42,5 +74,5 @@ mod.wizards.newContentElement.wizardItems.fce {
       }
     }
   }
-  show := addToList(fce_zitatelement,fce_codebox,fce_lernbox,fce_examplebox,fce_sectionheading)
+  show := addToList(fce_zitatelement,fce_codebox,fce_lernbox,fce_examplebox,fce_commandbox,fce_quickrefbox,fce_stepbystepbox,fce_comparisonbox,fce_sectionheading)
 }

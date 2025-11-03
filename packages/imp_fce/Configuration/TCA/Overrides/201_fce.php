@@ -109,6 +109,97 @@ call_user_func(function () {
                     --palette--;;access,
             ',
         ],
+        'fce_commandbox' => [
+            'description' => 'Command Box',
+            'icon' => 'codebox',
+            'items' => '
+                --div--;Allgemein,
+                    --palette--;;general,
+                    header;Titel,
+                    bodytext;Befehle,
+                --div--;Darstellung,
+                    --palette--;;frames,
+                --div--;Zugriff,
+                    --palette--;;hidden,
+                    --palette--;;access,
+            ',
+            'columnsOverrides' => [
+                'bodytext' => [
+                    'config' => [
+                        'enableRichtext' => false,
+                    ],
+                ],
+            ],
+        ],
+        'fce_quickrefbox' => [
+            'description' => 'Quick Reference Box',
+            'icon' => 'examplebox',
+            'items' => '
+                --div--;Allgemein,
+                    --palette--;;general,
+                    header;Titel,
+                    bodytext;Inhalt (Tabelle),
+                --div--;Darstellung,
+                    --palette--;;frames,
+                --div--;Zugriff,
+                    --palette--;;hidden,
+                    --palette--;;access,
+            ',
+            'columnsOverrides' => [
+                'bodytext' => [
+                    'config' => [
+                        'enableRichtext' => true,
+                        'richtextConfiguration' => 'default',
+                    ],
+                ],
+            ],
+        ],
+        'fce_stepbystepbox' => [
+            'description' => 'Step by Step Box',
+            'icon' => 'lernbox',
+            'items' => '
+                --div--;Allgemein,
+                    --palette--;;general,
+                    header;Titel,
+                    bodytext;Schritte (nummerierte Liste),
+                --div--;Darstellung,
+                    --palette--;;frames,
+                --div--;Zugriff,
+                    --palette--;;hidden,
+                    --palette--;;access,
+            ',
+            'columnsOverrides' => [
+                'bodytext' => [
+                    'config' => [
+                        'enableRichtext' => true,
+                        'richtextConfiguration' => 'default',
+                    ],
+                ],
+            ],
+        ],
+        'fce_comparisonbox' => [
+            'description' => 'Comparison Box',
+            'icon' => 'examplebox',
+            'items' => '
+                --div--;Allgemein,
+                    --palette--;;general,
+                    header;Titel,
+                    bodytext;Vorher/Falsch Inhalt,
+                --div--;Darstellung,
+                    --palette--;;frames,
+                --div--;Zugriff,
+                    --palette--;;hidden,
+                    --palette--;;access,
+            ',
+            'columnsOverrides' => [
+                'bodytext' => [
+                    'config' => [
+                        'enableRichtext' => true,
+                        'richtextConfiguration' => 'default',
+                    ],
+                ],
+            ],
+        ],
     ];
 
     $GLOBALS['TCA']['tt_content']['columns']['CType']['config']['items'][] = [

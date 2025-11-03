@@ -13,7 +13,7 @@
             </div>
         </f:if>
         <div class="code-block">
-            <pre><code class="language-{flexform.language}">{data.bodytext -> f:format.raw()}</code></pre>
+            <pre><code class="language-{flexform.language}"><f:format.raw>{data.bodytext}</f:format.raw></code></pre>
         </div>
     </div>
 </f:section>

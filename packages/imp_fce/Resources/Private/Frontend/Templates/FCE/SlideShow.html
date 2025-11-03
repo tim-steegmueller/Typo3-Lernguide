@@ -1,0 +1,75 @@
+{namespace impbase=Imp\ImpBase\ViewHelpers}
+{namespace sms=SMS\SmsResponsiveImages\ViewHelpers}
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
+        v:schemaLocation="https://fluidtypo3.org/schemas/vhs-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="fce-slide-show wow fadeInUp animation-delay">
+        <div id="slideshow-{data.uid}" class="carousel slide" data-bs-ride="carousel">
+            <div class="slide-container container">
+                <div class="carousel-inner">
+                    <f:if condition="{flexform.slides}">
+                        <f:then>
+                            <f:for each="{flexform.slides}" as="slide" iteration="slideIteration">
+                                <div class="carousel-item{f:if(condition: slideIteration.isFirst, then: ' active')}" data-bs-order="{slideIteration.index}">
+                                    <div class="image-container">
+                                        <f:if condition="{slide.element.image}">
+                                            <sms:image class="img-fluid"
+                                                       src="file:{slide.element.image}"
+                                                       alt="{file.alternative}"
+                                                       title="{file.title}"
+                                                       srcset="{settings.tx_smsresponsiveimages.srcset}"
+                                                       lazyload="{settings.tx_smsresponsiveimages.lazyload}"
+                                                       placeholderSize="{settings.tx_smsresponsiveimages.placeholder.size}"
+                                                       placeholderInline="{settings.tx_smsresponsiveimages.placeholder.inline}"
+                                                       sizes="{settings.tx_smsresponsiveimages.sizes}"
+                                                       breakpoints="{settings.tx_smsresponsiveimages.breakpoints}"
+                                                       ignoreFileExtensions="{settings.tx_smsresponsiveimages.ignoreFileExtensions}"
+                                                       fileExtension="{settings.tx_smsresponsiveimages.fileExtension}"
+                                                       loading="{settings.media.lazyLoading}"
+                                                       decoding="{settings.media.imageDecoding}"
+                                                       width="1200c"
+                                                       />
+                                        </f:if>
+                                        <div class="service-content">
+                                            <p class="service-header">
+                                                {slideIteration.cycle}. {slide.element.headline}
+                                            </p>
+                                            <div class="service-text">
+                                                {slide.element.content -> f:format.html()}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </f:for>
+                        </f:then>
+                    </f:if>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="slide-navigation d-flex justify-content-between">
+                    <button class="carousel-control-prev" type="button" data-bs-target="#slideshow-{data.uid}"
+                            data-bs-slide="prev" aria-labelledby="previousSlider" aria-label="Vorheriger Slide">
+                        <a class="link-decoration" id="previousSlider-{data.uid}" aria-hidden="true">ZURÜCK</a>
+                    </button>
+
+                    <p id="slideshow-counter-{data.uid}" class="counter">01</p>
+
+                    <button class="carousel-control-next" type="button" data-bs-target="#slideshow-{data.uid}"
+                            data-bs-slide="next" aria-labelledby="nextSlider" aria-label="Nächster Slide">
+                        <a class="link-decoration" id="nextSlider-{data.uid}" aria-hidden="true">WEITER</a>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</f:section>
+</html>

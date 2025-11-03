@@ -25,7 +25,7 @@
             </f:if>
         </div>
         <div class="lern-box-body">
-            {data.bodytext -> f:format.raw()}
+            <f:format.html>{data.bodytext}</f:format.html>
         </div>
     </div>
 </f:section>

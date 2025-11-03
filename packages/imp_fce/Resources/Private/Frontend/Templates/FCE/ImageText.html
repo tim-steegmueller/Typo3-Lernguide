@@ -1,0 +1,107 @@
+{namespace impbase=Imp\ImpBase\ViewHelpers}
+{namespace sms=SMS\SmsResponsiveImages\ViewHelpers}
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
+        v:schemaLocation="https://fluidtypo3.org/schemas/vhs-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="fce-image-text wow">
+        <f:if condition="{flexform.desktopTextPosition} == 'left'">
+            <f:then>
+                <div class="container ">
+                    <div class="row left">
+                        <div class="col col-custom-left  wow fadeInLeft" >
+                            <div class="fce-image-text-content-left">
+                                <f:if condition="{data.header}">
+                                    <f:then>
+                                        <h1>{data.header}</h1>
+                                    </f:then>
+                                </f:if>
+                                <f:if condition="{data.bodytext}">
+                                    <f:then>
+                                        <f:format.html>{data.bodytext}</f:format.html>
+                                    </f:then>
+                                </f:if>
+                            </div>
+                        </div>
+                        <div class="col col-custom-right offset-2 offset-md-1 offset-xxl-2 wow fadeInRight" >
+                            <div class="image-wrapper left">
+                                <f:for as="file" each="{files}" iteration="iterator">
+                                    <f:if condition="{iterator.index} <2">
+                                        <sms:image
+                                                class="img-fluid"
+                                                image="{file}"
+                                                alt="{file.alternative}"
+                                                title="{file.title}"
+                                                srcset="{settings.tx_smsresponsiveimages.srcset}"
+                                                lazyload="{settings.tx_smsresponsiveimages.lazyload}"
+                                                placeholderSize="{settings.tx_smsresponsiveimages.placeholder.size}"
+                                                placeholderInline="{settings.tx_smsresponsiveimages.placeholder.inline}"
+                                                sizes="{settings.tx_smsresponsiveimages.sizes}"
+                                                breakpoints="{settings.tx_smsresponsiveimages.breakpoints}"
+                                                ignoreFileExtensions="{settings.tx_smsresponsiveimages.ignoreFileExtensions}"
+                                                fileExtension="{settings.tx_smsresponsiveimages.fileExtension}"
+                                                loading="{settings.media.lazyLoading}"
+                                                decoding="{settings.media.imageDecoding}"
+                                        />
+                                    </f:if>
+                                </f:for>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </f:then>
+        </f:if>
+
+        <f:if condition="{flexform.desktopTextPosition} == 'right'">
+            <div class="container">
+                <div class="row right">
+                    <div class="col col-custom-left wow fadeInLeft">
+                        <div class="image-wrapper right">
+                            <f:for as="file" each="{files}" iteration="iterator">
+                                <f:if condition="{iterator.index} <2">
+                                    <sms:image
+                                            class="img-fluid"
+                                            image="{file}"
+                                            alt="{file.alternative}"
+                                            title="{file.title}"
+                                            srcset="{settings.tx_smsresponsiveimages.srcset}"
+                                            lazyload="{settings.tx_smsresponsiveimages.lazyload}"
+                                            placeholderSize="{settings.tx_smsresponsiveimages.placeholder.size}"
+                                            placeholderInline="{settings.tx_smsresponsiveimages.placeholder.inline}"
+                                            sizes="{settings.tx_smsresponsiveimages.sizes}"
+                                            breakpoints="{settings.tx_smsresponsiveimages.breakpoints}"
+                                            ignoreFileExtensions="{settings.tx_smsresponsiveimages.ignoreFileExtensions}"
+                                            fileExtension="{settings.tx_smsresponsiveimages.fileExtension}"
+                                            loading="{settings.media.lazyLoading}"
+                                            decoding="{settings.media.imageDecoding}"
+                                            width="660c"
+                                    />
+                                </f:if>
+                            </f:for>
+                        </div>
+                    </div>
+                    <div class="col col-custom-right offset-lg-1 offset-xxl-2 wow fadeInRight">
+                        <div class="fce-image-text-content-right">
+                            <f:if condition="{data.header}">
+                                <f:then>
+                                    <h1>{data.header}</h1>
+                                </f:then>
+                            </f:if>
+                            <f:if condition="{data.bodytext}">
+                                <f:then>
+                                    <f:format.html>{data.bodytext}</f:format.html>
+                                </f:then>
+                            </f:if>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </f:if>
+    </div>
+</f:section>
+</html>

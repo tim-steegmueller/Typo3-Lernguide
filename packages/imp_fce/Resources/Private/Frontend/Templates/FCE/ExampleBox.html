@@ -1,4 +1,8 @@
-<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+    data-namespace-typo3-fluid="true">
+
 <f:layout name="FCEDefault"/>
 <f:section name="Main">
     <div class="example-box glass-card mb-4">
@@ -7,7 +11,7 @@
             <span class="example-box-title">Beispiel{f:if(condition: data.header, then: ': {data.header}')}</span>
         </div>
         <div class="example-box-body">
-            {data.bodytext -> f:format.raw()}
+            <f:format.html>{data.bodytext}</f:format.html>
         </div>
     </div>
 </f:section>

@@ -11898,7 +11898,7 @@ textarea.form-control-lg {
 
 .study-guide-wrapper {
   min-height: 100vh;
-  background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+  background: #ffffff;
 }
 
 .cheat-section {
@@ -12320,6 +12320,201 @@ textarea.form-control-lg {
 }
 .example-box .example-box-body {
   font-size: 1rem;
+  line-height: 1.6;
+}
+
+.command-box {
+  background: rgba(30, 30, 46, 0.03);
+}
+.command-box .command-box-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #10b981;
+}
+.command-box .command-box-header i {
+  font-size: 1.5rem;
+}
+.command-box .terminal-window {
+  background: #1e1e2e;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+.command-box .terminal-window .terminal-header {
+  background: #2d2d3d;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.command-box .terminal-window .terminal-header .terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.command-box .terminal-window .terminal-header .terminal-dot.red {
+  background: #ff5f56;
+}
+.command-box .terminal-window .terminal-header .terminal-dot.yellow {
+  background: #ffbd2e;
+}
+.command-box .terminal-window .terminal-header .terminal-dot.green {
+  background: #27c93f;
+}
+.command-box .terminal-window .terminal-header .terminal-title {
+  margin-left: auto;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+.command-box .terminal-window .terminal-content {
+  padding: 1.5rem;
+}
+.command-box .terminal-window .terminal-content pre {
+  margin: 0;
+}
+.command-box .terminal-window .terminal-content pre code {
+  color: #10b981;
+  font-family: "Fira Code", "Consolas", monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.quickref-box {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.05) 0%, rgba(14, 165, 233, 0.02) 100%);
+  border-left: 4px solid #0ea5e9;
+}
+.quickref-box .quickref-box-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0ea5e9;
+}
+.quickref-box .quickref-box-header i {
+  font-size: 1.5rem;
+}
+.quickref-box .quickref-box-header .badge {
+  margin-left: auto;
+}
+.quickref-box .quickref-box-body table {
+  font-size: 0.9rem;
+}
+.quickref-box .quickref-box-body table thead {
+  background: rgba(14, 165, 233, 0.1);
+}
+.quickref-box .quickref-box-body table thead th {
+  font-weight: 700;
+  padding: 0.75rem;
+}
+.quickref-box .quickref-box-body table tbody td {
+  padding: 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.quickref-box .quickref-box-body table code {
+  background: rgba(14, 165, 233, 0.1);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.stepbystep-box {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(245, 158, 11, 0.02) 100%);
+  border-left: 4px solid #f59e0b;
+}
+.stepbystep-box .stepbystep-box-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #f59e0b;
+}
+.stepbystep-box .stepbystep-box-header i {
+  font-size: 1.5rem;
+}
+.stepbystep-box .stepbystep-box-body ol {
+  counter-reset: step-counter;
+  list-style: none;
+  padding: 0;
+}
+.stepbystep-box .stepbystep-box-body ol li {
+  counter-increment: step-counter;
+  position: relative;
+  padding-left: 3rem;
+  margin-bottom: 1.5rem;
+}
+.stepbystep-box .stepbystep-box-body ol li::before {
+  content: counter(step-counter);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  background: var(--warning-gradient);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.comparison-box {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.03) 0%, rgba(239, 68, 68, 0.03) 100%);
+}
+.comparison-box .comparison-box-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #667eea;
+}
+.comparison-box .comparison-box-header i {
+  font-size: 1.5rem;
+}
+.comparison-box .comparison-side {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  transition: var(--transition-smooth);
+}
+.comparison-box .comparison-side.before {
+  border: 2px solid rgba(239, 68, 68, 0.3);
+}
+.comparison-box .comparison-side.before:hover {
+  border-color: #ef4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+}
+.comparison-box .comparison-side.after {
+  border: 2px solid rgba(16, 185, 129, 0.3);
+}
+.comparison-box .comparison-side.after:hover {
+  border-color: #10b981;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+}
+.comparison-box .comparison-side .comparison-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.comparison-box .comparison-side .comparison-label i {
+  font-size: 1.3rem;
+}
+.comparison-box .comparison-side .comparison-content {
+  font-size: 0.95rem;
   line-height: 1.6;
 }
 

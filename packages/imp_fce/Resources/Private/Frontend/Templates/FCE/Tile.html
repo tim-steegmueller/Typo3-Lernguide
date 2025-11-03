@@ -1,0 +1,41 @@
+{namespace impbase=Imp\ImpBase\ViewHelpers}
+{namespace sms=SMS\SmsResponsiveImages\ViewHelpers}
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
+        v:schemaLocation="https://fluidtypo3.org/schemas/vhs-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="fce-tile">
+        <f:for as="file" each="{files}" iteration="iterator">
+           <div class="image-tile-wrapper">
+               <f:if condition="{iterator.index} <1">
+                   <sms:image
+                           class="img-fluid"
+                           image="{file}"
+                           alt="{file.alternative}"
+                           title="{file.title}"
+                           srcset="{settings.tx_smsresponsiveimages.srcset}"
+                           lazyload="{settings.tx_smsresponsiveimages.lazyload}"
+                           placeholderSize="{settings.tx_smsresponsiveimages.placeholder.size}"
+                           placeholderInline="{settings.tx_smsresponsiveimages.placeholder.inline}"
+                           sizes="{settings.tx_smsresponsiveimages.sizes}"
+                           breakpoints="{settings.tx_smsresponsiveimages.breakpoints}"
+                           ignoreFileExtensions="{settings.tx_smsresponsiveimages.ignoreFileExtensions}"
+                           fileExtension="{settings.tx_smsresponsiveimages.fileExtension}"
+                           loading="{settings.media.lazyLoading}"
+                           decoding="{settings.media.imageDecoding}"
+                           width="570c"
+                   />
+               </f:if>
+           </div>
+        </f:for>
+        <p class="text-uppercase">{data.header}</p>
+        <a href="{f:uri.typolink(parameter:'{data.header_link}')}" class="link-decoration">ERFAHRE MEHR</a>
+    </div>
+
+</f:section>
+</html>

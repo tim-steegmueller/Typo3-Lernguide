@@ -1,0 +1,45 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+    data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="comparison-box glass-card mb-4">
+        <f:if condition="{data.header}">
+            <div class="comparison-box-header">
+                <i class="bi bi-arrow-left-right"></i>
+                <span class="comparison-box-title">{data.header}</span>
+            </div>
+        </f:if>
+        <div class="comparison-box-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="comparison-side before">
+                        <div class="comparison-label">
+                            <i class="bi bi-x-circle text-danger"></i>
+                            <strong>Vorher / Falsch</strong>
+                        </div>
+                        <div class="comparison-content">
+                            <f:format.html>{data.bodytext}</f:format.html>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="comparison-side after">
+                        <div class="comparison-label">
+                            <i class="bi bi-check-circle text-success"></i>
+                            <strong>Nachher / Richtig</strong>
+                        </div>
+                        <div class="comparison-content">
+                            <!-- Für zweite Spalte müsste man FlexForm verwenden -->
+                            <p class="text-muted"><em>Zweite Spalte via FlexForm konfigurierbar</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>
+

@@ -1,0 +1,20 @@
+{namespace impbase=Imp\ImpBase\ViewHelpers}
+{namespace sms=SMS\SmsResponsiveImages\ViewHelpers}
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
+        v:schemaLocation="https://fluidtypo3.org/schemas/vhs-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="fce-zitat-container wow fadeIn">
+        <div class="fce-zitat-bg {flexform.bgimage}">
+            <div class="container">
+                <div class="fce-zitat-content">{data.header}</div>
+            </div>
+        </div>
+    </div>
+</f:section>
+</html>

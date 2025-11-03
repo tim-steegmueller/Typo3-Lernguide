@@ -1,0 +1,57 @@
+{namespace impbase=Imp\ImpBase\ViewHelpers}
+{namespace sms=SMS\SmsResponsiveImages\ViewHelpers}
+<html
+        xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+        f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+        xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
+        v:schemaLocation="https://fluidtypo3.org/schemas/vhs-master.xsd"
+        data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="fce-doctor-tile wow fadeInUp animation-delay">
+        <div class="image-wrapper-doctor">
+            <f:for as="file" each="{files}">
+
+                <sms:image
+                        class="img-fluid {f:if(condition: settings.tx_smsresponsiveimages.class, then: ' {settings.tx_smsresponsiveimages.class}')}"
+                        image="{file}"
+                        alt="{file.alternative}"
+                        title="{file.title}"
+                        srcset="{settings.tx_smsresponsiveimages.srcset}"
+                        lazyload="{settings.tx_smsresponsiveimages.lazyload}"
+                        placeholderSize="{settings.tx_smsresponsiveimages.placeholder.size}"
+                        placeholderInline="{settings.tx_smsresponsiveimages.placeholder.inline}"
+                        sizes="{settings.tx_smsresponsiveimages.sizes}"
+                        breakpoints="{settings.tx_smsresponsiveimages.breakpoints}"
+                        ignoreFileExtensions="{settings.tx_smsresponsiveimages.ignoreFileExtensions}"
+                        fileExtension="{settings.tx_smsresponsiveimages.fileExtension}"
+                        loading="{settings.media.lazyLoading}"
+                        decoding="{settings.media.imageDecoding}"
+                        width="570c"
+                />
+
+            </f:for>
+        </div>
+        <div class="fce-doctor-tile-text">
+            <f:if condition="{data.header}">
+                <p class="text-uppercase h3-like">{data.header}</p>
+            </f:if>
+            <f:if condition="{data.subheader}">
+                <p class="fce-doctor-title-p-activity">{data.subheader}</p>
+            </f:if>
+            <f:if condition="{flexform.list}">
+                <ul>
+                    <f:for each="{flexform.list}" as="item" >
+                        <li>
+                            <span class="icon-tooth"></span>
+                            <p class="">{item.element.content}</p>
+                        </li>
+                    </f:for>
+                </ul>
+
+            </f:if>
+        </div>
+    </div>
+</f:section>
+</html>
