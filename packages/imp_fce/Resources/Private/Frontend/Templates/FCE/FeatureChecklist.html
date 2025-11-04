@@ -1,0 +1,27 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd" data-namespace-typo3-fluid="true">
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="feature-checklist-box mb-4">
+        <f:if condition="{data.header}">
+            <h3 class="feature-checklist-title mb-4"><i class="bi bi-check2-circle"></i> {data.header}</h3>
+        </f:if>
+        <f:if condition="{flexform.features}">
+            <f:then>
+                <ul class="feature-checklist">
+                    <f:for each="{flexform.features}" as="feature">
+                        <li class="feature-item{f:if(condition: feature.checked, then: ' checked')}">
+                            <span class="feature-checkbox">
+                                <i class="bi bi-check"></i>
+                            </span>
+                            <span class="feature-text">{feature.title}</span>
+                        </li>
+                    </f:for>
+                </ul>
+            </f:then>
+            <f:else>
+                <p class="text-muted"><em>Keine Features konfiguriert.</em></p>
+            </f:else>
+        </f:if>
+    </div>
+</f:section>
+</html>

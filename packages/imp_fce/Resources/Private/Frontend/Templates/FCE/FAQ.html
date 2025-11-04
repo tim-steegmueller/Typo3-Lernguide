@@ -1,0 +1,39 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
+    data-namespace-typo3-fluid="true">
+
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="faq-box mb-4">
+        <f:if condition="{data.header}">
+            <h3 class="faq-box-title mb-4">
+                <i class="bi bi-question-circle"></i> {data.header}
+            </h3>
+        </f:if>
+
+        <f:if condition="{flexform.faqitems}">
+            <f:then>
+                <div class="faq-container">
+                    <f:for each="{flexform.faqitems}" as="item" iteration="iterator">
+                        <div class="faq-item">
+                            <button class="faq-item-question" data-bs-toggle="collapse" data-bs-target="#faq-answer-{data.uid}-{iterator.index}" aria-expanded="false" aria-controls="faq-answer-{data.uid}-{iterator.index}">
+                                <span class="faq-item-question-text">{item.question}</span>
+                                <i class="bi bi-chevron-down faq-item-icon"></i>
+                            </button>
+                            <div id="faq-answer-{data.uid}-{iterator.index}" class="collapse faq-item-answer" data-bs-parent=".faq-container">
+                                <div class="faq-item-answer-content">
+                                    <f:format.html>{item.answer}</f:format.html>
+                                </div>
+                            </div>
+                        </div>
+                    </f:for>
+                </div>
+            </f:then>
+            <f:else>
+                <p class="text-muted"><em>Keine FAQ Items konfiguriert. Bitte füge Items über die Einstellungen hinzu.</em></p>
+            </f:else>
+        </f:if>
+    </div>
+</f:section>
+</html>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <TCEforms>
+                    <sheetTitle>Feature Checklist</sheetTitle>
+                </TCEforms>
+                <type>array</type>
+                <el>
+                    <features>
+                        <title>Features</title>
+                        <type>array</type>
+                        <section>1</section>
+                        <el>
+                            <item>
+                                <title>Feature</title>
+                                <type>array</type>
+                                <el>
+                                    <title>
+                                        <label>Feature Name</label>
+                                        <config>
+                                            <type>input</type>
+                                            <size>40</size>
+                                            <eval>trim,required</eval>
+                                        </config>
+                                    </title>
+                                    <checked>
+                                        <label>Aktiviert/Erledigt</label>
+                                        <config>
+                                            <type>check</type>
+                                            <default>1</default>
+                                        </config>
+                                    </checked>
+                                </el>
+                            </item>
+                        </el>
+                    </features>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

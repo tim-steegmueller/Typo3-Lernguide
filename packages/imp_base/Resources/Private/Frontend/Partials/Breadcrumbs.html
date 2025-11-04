@@ -1,0 +1,24 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <div class="container">
+    <ol class="breadcrumbs__list">
+      <!-- Home -->
+      <li class="breadcrumbs__item">
+        <a href="/" class="breadcrumbs__link">
+          <i class="bi bi-house-fill"></i>
+          <span>Startseite</span>
+        </a>
+      </li>
+
+      <!-- Current Page -->
+      <f:if condition="{data.title}">
+        <li class="breadcrumbs__item">
+          <span class="breadcrumbs__current">{data.title}</span>
+        </li>
+      </f:if>
+    </ol>
+  </div>
+</nav>
+
+</html>

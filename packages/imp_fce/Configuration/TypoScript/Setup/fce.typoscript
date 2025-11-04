@@ -25,6 +25,36 @@ tt_content {
         }
     }
 
+    fce_faq            =< lib.contentElement
+    fce_faq.templateName            = FAQ
+    fce_faq.dataProcessing {
+        10 = Imp\ImpFce\DataProcessing\FAQFlexFormProcessor
+        10 {
+            fieldName = pi_flexform
+            as = flexform
+        }
+    }
+
+    fce_parametertable =< lib.contentElement
+    fce_parametertable.templateName = ParameterTable
+    fce_parametertable.dataProcessing {
+        10 = Imp\ImpFce\DataProcessing\ParameterTableFlexFormProcessor
+        10 {
+            fieldName = pi_flexform
+            as = flexform
+        }
+    }
+
+    fce_featurechecklist =< lib.contentElement
+    fce_featurechecklist.templateName = FeatureChecklist
+    fce_featurechecklist.dataProcessing {
+        10 = Imp\ImpFce\DataProcessing\FeatureChecklistFlexFormProcessor
+        10 {
+            fieldName = pi_flexform
+            as = flexform
+        }
+    }
+
     fce_codebox        =< lib.contentElement
     fce_codebox.templateName        = CodeBox
     fce_codebox {

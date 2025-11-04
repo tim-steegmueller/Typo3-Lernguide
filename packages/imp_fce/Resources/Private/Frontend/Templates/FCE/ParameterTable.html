@@ -1,0 +1,39 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd" data-namespace-typo3-fluid="true">
+<f:layout name="FCEDefault"/>
+<f:section name="Main">
+    <div class="parameter-table-box mb-4">
+        <f:if condition="{data.header}">
+            <h3 class="parameter-table-title mb-3"><i class="bi bi-sliders"></i> {data.header}</h3>
+        </f:if>
+        <f:if condition="{flexform.parameters}">
+            <f:then>
+                <div class="table-responsive">
+                    <table class="table table-hover parameter-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Beschreibung</th>
+                                <th>Typ</th>
+                                <th>Standard</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <f:for each="{flexform.parameters}" as="param">
+                                <tr>
+                                    <td><code class="param-name">{param.name}</code></td>
+                                    <td>{param.description}</td>
+                                    <td><code class="param-type">{param.type}</code></td>
+                                    <td><code class="param-default">{param.default}</code></td>
+                                </tr>
+                            </f:for>
+                        </tbody>
+                    </table>
+                </div>
+            </f:then>
+            <f:else>
+                <p class="text-muted"><em>Keine Parameter konfiguriert.</em></p>
+            </f:else>
+        </f:if>
+    </div>
+</f:section>
+</html>
