@@ -207,7 +207,7 @@ call_user_func(function () {
             'description' => 'Accordion',
             'icon' => 'accordion',
             'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/accordion.xml',
-            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
+            'previewRenderer' => \Imp\ImpFce\Preview\AccordionPreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
@@ -239,7 +239,7 @@ call_user_func(function () {
         ],
         'fce_faq' => [
             'description' => 'FAQ',
-            'icon' => 'help',
+            'icon' => 'content-special-div',
             'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/faq.xml',
             'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
@@ -256,7 +256,7 @@ call_user_func(function () {
         ],
         'fce_parametertable' => [
             'description' => 'Parameter-Tabelle',
-            'icon' => 'table',
+            'icon' => 'examplebox',
             'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/parametertable.xml',
             'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
@@ -273,7 +273,7 @@ call_user_func(function () {
         ],
         'fce_featurechecklist' => [
             'description' => 'Feature Checklist',
-            'icon' => 'check',
+            'icon' => 'accordion',
             'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/featurechecklist.xml',
             'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '

@@ -40,9 +40,9 @@ class FcePreviewRenderer extends StandardContentPreviewRenderer
         $out[] = '<div style="border-left: 4px solid ' . htmlspecialchars($color) . '; padding: 10px; background: #f8f9fa; margin: 5px 0;">';
         $out[] = '<strong style="color: ' . htmlspecialchars($color) . ';">' . htmlspecialchars($label) . '</strong>';
 
-        if (!empty($record['header'])) {
-            $out[] = '<div style="margin-top: 6px; font-weight: 600;">' . htmlspecialchars((string)$record['header']) . '</div>';
-        }
+        // Intentionally do not re-render the record header here since TYPO3 already
+        // shows the element title in the Page Module header row. Rendering it again
+        // causes confusing duplication, especially for elements like Zitat.
 
         if (!empty($record['bodytext'])) {
             $text = strip_tags((string)$record['bodytext']);

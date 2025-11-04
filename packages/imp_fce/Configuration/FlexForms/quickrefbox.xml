@@ -9,7 +9,7 @@
                 <type>array</type>
                 <el>
                     <!-- Spaltenanzahl -->
-                    <columnCount>
+                    <columns>
                         <label>Anzahl Spalten</label>
                         <config>
                             <type>select</type>
@@ -30,16 +30,16 @@
                             </items>
                             <default>2</default>
                         </config>
-                    </columnCount>
+                    </columns>
 
                     <!-- Header aktivieren -->
-                    <hasHeader>
+                    <headerRow>
                         <label>Erste Zeile als Überschrift</label>
                         <config>
                             <type>check</type>
                             <default>1</default>
                         </config>
-                    </hasHeader>
+                    </headerRow>
 
                     <!-- Tabellen-Style -->
                     <tableStyle>
