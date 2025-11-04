@@ -8,14 +8,16 @@ call_user_func(function () {
             'description' => 'Zitat',
             'icon' => 'zitat',
             'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/zitatelement.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
-                --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+                --div--;Allgemein,
                     --palette--;;general,
-                    header;Zitat,
-                    pi_flexform;Einstellungen,
-                --div--;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:tabs.appearance,
+                    header;Zitat-Text,
+                    subheader;Autor / Quelle,
+                    pi_flexform;Hintergrund-Design,
+                --div--;Darstellung,
                     --palette--;;frames,
-                --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+                --div--;Zugriff,
                     --palette--;;hidden,
                     --palette--;;access,
             '
@@ -24,6 +26,7 @@ call_user_func(function () {
             'description' => 'Code Box',
             'icon' => 'codebox',
             'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/codebox.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
@@ -73,6 +76,7 @@ call_user_func(function () {
         'fce_examplebox' => [
             'description' => 'Beispiel Box',
             'icon' => 'examplebox',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
@@ -97,6 +101,7 @@ call_user_func(function () {
             'description' => 'Section Heading',
             'icon' => 'sectionheading',
             'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/sectionheading.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
@@ -112,6 +117,7 @@ call_user_func(function () {
         'fce_commandbox' => [
             'description' => 'Command Box',
             'icon' => 'codebox',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
@@ -134,71 +140,70 @@ call_user_func(function () {
         'fce_quickrefbox' => [
             'description' => 'Quick Reference Box',
             'icon' => 'examplebox',
+            'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/quickrefbox.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
                     header;Titel,
-                    bodytext;Inhalt (Tabelle),
+                    pi_flexform;Tabellen-Einstellungen,
                 --div--;Darstellung,
                     --palette--;;frames,
                 --div--;Zugriff,
                     --palette--;;hidden,
                     --palette--;;access,
             ',
-            'columnsOverrides' => [
-                'bodytext' => [
-                    'config' => [
-                        'enableRichtext' => true,
-                        'richtextConfiguration' => 'default',
-                    ],
-                ],
-            ],
         ],
         'fce_stepbystepbox' => [
             'description' => 'Step by Step Box',
             'icon' => 'lernbox',
+            'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/stepbystepbox.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
                     header;Titel,
-                    bodytext;Schritte (nummerierte Liste),
+                    pi_flexform;Schritte-Einstellungen,
                 --div--;Darstellung,
                     --palette--;;frames,
                 --div--;Zugriff,
                     --palette--;;hidden,
                     --palette--;;access,
             ',
-            'columnsOverrides' => [
-                'bodytext' => [
-                    'config' => [
-                        'enableRichtext' => true,
-                        'richtextConfiguration' => 'default',
-                    ],
-                ],
-            ],
         ],
         'fce_comparisonbox' => [
             'description' => 'Comparison Box',
             'icon' => 'examplebox',
+            'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/comparisonbox.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
             'items' => '
                 --div--;Allgemein,
                     --palette--;;general,
                     header;Titel,
-                    bodytext;Vorher/Falsch Inhalt,
+                    pi_flexform;Vergleichs-Einstellungen,
                 --div--;Darstellung,
                     --palette--;;frames,
                 --div--;Zugriff,
                     --palette--;;hidden,
                     --palette--;;access,
             ',
-            'columnsOverrides' => [
-                'bodytext' => [
-                    'config' => [
-                        'enableRichtext' => true,
-                        'richtextConfiguration' => 'default',
-                    ],
-                ],
-            ],
+        ],
+        'fce_accordion' => [
+            'description' => 'Accordion',
+            'icon' => 'accordion',
+            'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/accordion.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
+            'items' => '
+                --div--;Allgemein,
+                    --palette--;;general,
+                    header;Titel,
+                    pi_flexform;Einstellungen,
+                --div--;Darstellung,
+                    --palette--;;frames,
+                --div--;Zugriff,
+                    --palette--;;hidden,
+                    --palette--;;access,
+            ',
         ],
     ];
 
