@@ -97,6 +97,38 @@ call_user_func(function () {
                 ],
             ],
         ],
+        'fce_explainerbox' => [
+            'description' => 'Explainer Box',
+            'icon' => 'content-special-div',
+            'previewRenderer' => \Imp\ImpFce\Preview\ExplainerBoxPreviewRenderer::class,
+            'items' => '
+                --div--;Allgemein,
+                    --palette--;;general,
+                    header;Überschrift,
+                    subheader;Untertitel,
+                    bodytext;Inhalt,
+                    image;Diagramm,
+                    imagecaption;Bildunterschrift,
+                --div--;Darstellung,
+                    --palette--;;frames,
+                --div--;Zugriff,
+                    --palette--;;hidden,
+                    --palette--;;access,
+            ',
+            'columnsOverrides' => [
+                'bodytext' => [
+                    'config' => [
+                        'enableRichtext' => true,
+                        'richtextConfiguration' => 'default',
+                    ],
+                ],
+                'image' => [
+                    'config' => [
+                        'maxitems' => 1,
+                    ],
+                ],
+            ],
+        ],
         'fce_sectionheading' => [
             'description' => 'Section Heading',
             'icon' => 'sectionheading',
@@ -136,23 +168,6 @@ call_user_func(function () {
                     ],
                 ],
             ],
-        ],
-        'fce_quickrefbox' => [
-            'description' => 'Quick Reference Box',
-            'icon' => 'examplebox',
-            'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/quickrefbox.xml',
-            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
-            'items' => '
-                --div--;Allgemein,
-                    --palette--;;general,
-                    header;Titel,
-                    pi_flexform;Tabellen-Einstellungen,
-                --div--;Darstellung,
-                    --palette--;;frames,
-                --div--;Zugriff,
-                    --palette--;;hidden,
-                    --palette--;;access,
-            ',
         ],
         'fce_stepbystepbox' => [
             'description' => 'Step by Step Box',
@@ -198,6 +213,23 @@ call_user_func(function () {
                     --palette--;;general,
                     header;Titel,
                     pi_flexform;Einstellungen,
+                --div--;Darstellung,
+                    --palette--;;frames,
+                --div--;Zugriff,
+                    --palette--;;hidden,
+                    --palette--;;access,
+            ',
+        ],
+        'fce_quickrefbox' => [
+            'description' => 'Quick Reference Box',
+            'icon' => 'table',
+            'flexform' => 'FILE:EXT:imp_fce/Configuration/FlexForms/quickrefbox.xml',
+            'previewRenderer' => \Imp\ImpFce\Preview\FcePreviewRenderer::class,
+            'items' => '
+                --div--;Allgemein,
+                    --palette--;;general,
+                    header;Titel,
+                    pi_flexform;Tabellen-Einstellungen,
                 --div--;Darstellung,
                     --palette--;;frames,
                 --div--;Zugriff,
@@ -253,8 +285,9 @@ call_user_func(function () {
          ***********************************************************/
         if (!empty($fceData['flexform'])) {
             \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-                $fce,
-                $fceData['flexform']
+                '*',
+                $fceData['flexform'],
+                $fce
             );
         }
 

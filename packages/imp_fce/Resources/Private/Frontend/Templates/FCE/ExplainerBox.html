@@ -7,33 +7,33 @@
     <f:if condition="{data.header}">
       <header class="card-header bg-transparent border-0 pb-0">
         <h3 class="h4 mb-0">{data.header}</h3>
-      </header>
+        </header>
     </f:if>
 
     <div class="card-body">
       <div class="fce-explainer__content">
-        <f:format.html>{data.bodytext}</f:format.html>
-      </div>
+            <f:format.html>{data.bodytext}</f:format.html>
+        </div>
 
-      <f:if condition="{images}">
+        <f:if condition="{images}">
         <figure class="fce-explainer__figure mt-3 text-center">
           <f:for each="{images}" as="image">
             <f:image image="{image}" maxWidth="1200" alt="{image.properties.alternative -> f:if(condition: image.properties.alternative, then: image.properties.alternative, else: data.header)}" class="img-fluid rounded" />
-          </f:for>
+                </f:for>
           <f:if condition="{data.imagecaption}">
             <figcaption class="text-muted small mt-2">{data.imagecaption}</figcaption>
           </f:if>
-        </figure>
-      </f:if>
+            </figure>
+        </f:if>
     </div>
 
     <footer class="card-footer bg-transparent border-0 pt-0">
       <f:if condition="{data.subheader}">
         <p class="text-muted small mb-0">{data.subheader}</p>
-      </f:if>
+        </f:if>
     </footer>
 
-  </article>
+    </article>
 
 </f:section>
 </html>

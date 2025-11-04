@@ -12,7 +12,7 @@
                 {data.header}
             </h3>
         </f:if>
-        
+
         <f:if condition="{flexform.steps}">
             <ol class="stepbox-list list-group list-group-numbered">
                 <f:for each="{flexform.steps -> f:format.raw() -> f:split(separator: '\n')}" as="step">

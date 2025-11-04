@@ -27,7 +27,7 @@
                             <richtextConfiguration>default</richtextConfiguration>
                         </config>
                     </leftContent>
-                    
+
                     <!-- Rechte Spalte (Nachher/Richtig) -->
                     <rightTitle>
                         <label>Rechter Titel</label>
@@ -47,7 +47,7 @@
                             <richtextConfiguration>default</richtextConfiguration>
                         </config>
                     </rightContent>
-                    
+
                     <!-- Icon-Typ -->
                     <leftIcon>
                         <label>Linkes Icon</label>

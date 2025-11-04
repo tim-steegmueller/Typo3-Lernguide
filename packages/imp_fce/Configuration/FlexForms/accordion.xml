@@ -8,7 +8,6 @@
         </TCEforms>
         <type>array</type>
         <el>
-          <!-- Accordion Style -->
           <accordionStyle>
             <label>Accordion-Style</label>
             <config>
@@ -28,7 +27,6 @@
             </config>
           </accordionStyle>
 
-          <!-- Erstes Item standardmäßig geöffnet -->
           <firstOpen>
             <label>Erstes Item geöffnet</label>
             <config>
@@ -37,24 +35,23 @@
             </config>
           </firstOpen>
 
-          <!-- Accordion Items (repeatable sections) -->
           <items>
             <title>Accordion Items</title>
             <type>array</type>
             <section>1</section>
             <el>
               <item>
-                <title>Accordion Item</title>
+                <title>Item</title>
                 <type>array</type>
                 <el>
-                  <title>
+                  <itemTitle>
                     <label>Titel</label>
                     <config>
                       <type>input</type>
                       <size>50</size>
                       <eval>trim,required</eval>
                     </config>
-                  </title>
+                  </itemTitle>
                   <content>
                     <label>Inhalt</label>
                     <config>
@@ -67,12 +64,12 @@
                   </content>
                   <icon>
                     <label>Icon (optional)</label>
-              <config>
+                    <config>
                       <type>input</type>
                       <size>20</size>
                       <placeholder>z.B. bi-info-circle</placeholder>
                       <eval>trim</eval>
-              </config>
+                    </config>
                   </icon>
                 </el>
               </item>

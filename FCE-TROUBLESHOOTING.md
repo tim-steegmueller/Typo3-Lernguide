@@ -48,7 +48,7 @@ mod.wizards.newContentElement.wizardItems.fce {
 }
 ```
 
-❌ **Fehlt der Eintrag?** → Hinzufügen!  
+❌ **Fehlt der Eintrag?** → Hinzufügen!
 ❌ **Nicht in `show := addToList(...)`?** → Ergänzen!
 
 **Nach Änderung:**
@@ -68,7 +68,7 @@ tt_content {
 }
 ```
 
-✅ **Ist dein FCE registriert?**  
+✅ **Ist dein FCE registriert?**
 ✅ **Stimmt der `templateName` mit der Datei überein?** (Case-sensitive!)
 
 ---
@@ -80,7 +80,7 @@ tt_content {
 packages/imp_fce/Resources/Private/Frontend/Templates/FCE/DeinName.html
 ```
 
-✅ **Datei existiert?**  
+✅ **Datei existiert?**
 ✅ **Name stimmt EXAKT mit templateName überein?** (Groß-/Kleinschreibung!)
 
 ---
@@ -177,7 +177,7 @@ tt_content.fce_deinname {
 ]
 ```
 
-✅ **FlexForm-Pfad korrekt?**  
+✅ **FlexForm-Pfad korrekt?**
 ✅ **XML-Datei existiert?**
 
 **Dann TCA neu laden:**
@@ -642,4 +642,5 @@ ddev restart
 **💡 Merke:** Die meisten FCE-Probleme entstehen durch **vergessene DataProcessors** oder **nicht geleerten Cache**!
 
 **Happy Debugging!** 🚀
+
 

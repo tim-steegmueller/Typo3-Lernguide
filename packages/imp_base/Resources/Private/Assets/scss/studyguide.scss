@@ -612,7 +612,7 @@
 // Command Box (Terminal)
 .command-box {
   background: rgba(30, 30, 46, 0.03);
-  
+
   .command-box-header {
     display: flex;
     align-items: center;
@@ -621,56 +621,56 @@
     font-weight: 700;
     font-size: 1.1rem;
     color: #10b981;
-    
+
     i {
       font-size: 1.5rem;
     }
   }
-  
+
   .terminal-window {
     background: #1e1e2e;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    
+
     .terminal-header {
       background: #2d2d3d;
       padding: 0.75rem 1rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      
+
       .terminal-dot {
         width: 12px;
         height: 12px;
         border-radius: 50%;
-        
+
         &.red {
           background: #ff5f56;
         }
-        
+
         &.yellow {
           background: #ffbd2e;
         }
-        
+
         &.green {
           background: #27c93f;
         }
       }
-      
+
       .terminal-title {
         margin-left: auto;
         color: #9ca3af;
         font-size: 0.85rem;
       }
     }
-    
+
     .terminal-content {
       padding: 1.5rem;
-      
+
       pre {
         margin: 0;
-        
+
         code {
           color: #10b981;
           font-family: 'Fira Code', 'Consolas', monospace;
@@ -693,7 +693,7 @@ h2[id^="anchor-"] {
   border-bottom: 3px solid #667eea;
   color: #667eea;
   font-weight: 700;
-  
+
   &::before {
     content: '#';
     position: absolute;
@@ -701,7 +701,7 @@ h2[id^="anchor-"] {
     opacity: 0.3;
     font-weight: 400;
   }
-  
+
   &:hover::before {
     opacity: 0.8;
   }
@@ -711,7 +711,7 @@ h2[id^="anchor-"] {
 .stepbox {
   background: #fffaf5;
   border-left: 4px solid #ff7f00;
-  
+
   .stepbox-title {
     font-weight: 700;
     font-size: 1.2rem;
@@ -720,13 +720,13 @@ h2[id^="anchor-"] {
     display: flex;
     align-items: center;
   }
-  
+
   .stepbox-list {
     counter-reset: step;
     list-style: none;
     padding-left: 0;
     margin: 0;
-    
+
     li {
       counter-increment: step;
       position: relative;
@@ -736,11 +736,11 @@ h2[id^="anchor-"] {
       border-radius: 8px;
       padding: 1rem 1rem 1rem 3rem;
       transition: var(--transition-smooth);
-      
+
       &:last-child {
         margin-bottom: 0;
       }
-      
+
       &::before {
         content: counter(step);
         position: absolute;
@@ -759,7 +759,7 @@ h2[id^="anchor-"] {
         font-size: 0.9rem;
         box-shadow: 0 2px 6px rgba(255, 127, 0, 0.3);
       }
-      
+
       &:hover {
         transform: translateX(5px);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -776,7 +776,7 @@ h2[id^="anchor-"] {
   overflow: hidden;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  
+
   // Hintergrund-Varianten
   &.bg-variant-triangle {
     &::before {
@@ -791,10 +791,10 @@ h2[id^="anchor-"] {
       transform: rotate(45deg);
     }
   }
-  
+
   &.bg-variant-tooth {
     background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-    
+
     &::before {
       content: '';
       position: absolute;
@@ -806,25 +806,25 @@ h2[id^="anchor-"] {
       border-radius: 50%;
     }
   }
-  
+
   .zitat-inner {
     position: relative;
     z-index: 2;
   }
-  
+
   .zitat-icon {
     font-size: 3rem;
     opacity: 0.3;
     margin-bottom: 1rem;
-    
+
     i::before {
       content: '"';
     }
   }
-  
+
   .zitat-content {
     margin: 0;
-    
+
     .zitat-text {
       font-size: 1.4rem;
       font-weight: 500;
@@ -832,12 +832,12 @@ h2[id^="anchor-"] {
       margin-bottom: 1rem;
       font-style: italic;
     }
-    
+
     .zitat-author {
       font-size: 1rem;
       font-weight: 600;
       opacity: 0.9;
-      
+
       cite {
         font-style: normal;
       }

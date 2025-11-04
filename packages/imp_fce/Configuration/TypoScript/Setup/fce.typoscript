@@ -7,13 +7,21 @@ lib.contentElement {
 tt_content {
     fce_accordion      =< lib.contentElement
     fce_accordion.templateName      = Accordion
-    fce_accordion {
-        dataProcessing {
-            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
-            10 {
-                fieldName = pi_flexform
-                as = flexform
-            }
+    fce_accordion.dataProcessing {
+        10 = Imp\ImpFce\DataProcessing\AccordionFlexFormProcessor
+        10 {
+            fieldName = pi_flexform
+            as = flexform
+        }
+    }
+
+    fce_quickrefbox    =< lib.contentElement
+    fce_quickrefbox.templateName    = QuickRefBox
+    fce_quickrefbox.dataProcessing {
+        10 = Imp\ImpFce\DataProcessing\QuickRefBoxFlexFormProcessor
+        10 {
+            fieldName = pi_flexform
+            as = flexform
         }
     }
 
@@ -77,18 +85,6 @@ tt_content {
     fce_lernbox        =< lib.contentElement
     fce_lernbox.templateName        = LernBox
     fce_lernbox {
-        dataProcessing {
-            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
-            10 {
-                fieldName = pi_flexform
-                as = flexform
-            }
-        }
-    }
-
-    fce_quickrefbox    =< lib.contentElement
-    fce_quickrefbox.templateName    = QuickRefBox
-    fce_quickrefbox {
         dataProcessing {
             10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
             10 {

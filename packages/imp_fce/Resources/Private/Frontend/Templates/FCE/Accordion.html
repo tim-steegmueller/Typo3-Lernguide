@@ -11,14 +11,14 @@
                 <i class="bi bi-list-ul"></i> {data.header}
             </h3>
                 </f:if>
-        
+
         <f:if condition="{flexform.items}">
             <f:then>
                 <div class="{flexform.accordionStyle -> f:if(condition: flexform.accordionStyle, then: flexform.accordionStyle, else: 'accordion')}" id="accordion-{data.uid}">
                     <f:for each="{flexform.items}" as="item" iteration="iterator">
                 <div class="accordion-item">
                             <h2 class="accordion-header" id="heading-{data.uid}-{iterator.index}">
-                                <button class="accordion-button{f:if(condition: '{iterator.isFirst} && {flexform.firstOpen}', else: ' collapsed')}" 
+                                <button class="accordion-button{f:if(condition: '{iterator.isFirst} && {flexform.firstOpen}', else: ' collapsed')}"
                                         type="button"
                                 data-bs-toggle="collapse"
                                         data-bs-target="#collapse-{data.uid}-{iterator.index}"
@@ -27,10 +27,10 @@
                                     <f:if condition="{item.icon}">
                                         <i class="bi bi-{item.icon} me-2"></i>
                                     </f:if>
-                                    {item.title}
+                                    {item.itemTitle}
                         </button>
                     </h2>
-                            <div id="collapse-{data.uid}-{iterator.index}" 
+                            <div id="collapse-{data.uid}-{iterator.index}"
                                  class="accordion-collapse collapse{f:if(condition: '{iterator.isFirst} && {flexform.firstOpen}', then: ' show')}"
                                  aria-labelledby="heading-{data.uid}-{iterator.index}"
                                  data-bs-parent="#accordion-{data.uid}">
