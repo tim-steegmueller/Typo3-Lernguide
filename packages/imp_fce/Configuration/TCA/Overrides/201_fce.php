@@ -252,11 +252,9 @@ call_user_func(function () {
          * Add flexForms for content element configuration
          ***********************************************************/
         if (!empty($fceData['flexform'])) {
-            $GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$fce] = 'pi_flexform';
             \TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addPiFlexFormValue(
-                '*',
-                $fceData['flexform'],
-                $fce
+                $fce,
+                $fceData['flexform']
             );
         }
 
