@@ -7,15 +7,42 @@ lib.contentElement {
 tt_content {
     fce_accordion      =< lib.contentElement
     fce_accordion.templateName      = Accordion
+    fce_accordion {
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
 
     fce_codebox        =< lib.contentElement
     fce_codebox.templateName        = CodeBox
+    fce_codebox {
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
 
     fce_commandbox     =< lib.contentElement
     fce_commandbox.templateName     = CommandBox
 
     fce_comparisonbox  =< lib.contentElement
     fce_comparisonbox.templateName  = ComparisonBox
+    fce_comparisonbox {
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
 
     fce_date           =< lib.contentElement
     fce_date.templateName           = Date
@@ -61,6 +88,15 @@ tt_content {
 
     fce_quickrefbox    =< lib.contentElement
     fce_quickrefbox.templateName    = QuickRefBox
+    fce_quickrefbox {
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
+    }
 
     fce_sectionheading =< lib.contentElement
     fce_sectionheading.templateName = SectionHeading
