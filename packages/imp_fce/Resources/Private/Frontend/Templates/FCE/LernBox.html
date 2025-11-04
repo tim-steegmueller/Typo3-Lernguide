@@ -1,7 +1,7 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <f:layout name="FCEDefault"/>
 <f:section name="Main">
-    <f:variable name="boxType">{flexform.General.type}</f:variable>
+    <f:variable name="boxType">{flexform.type -> f:if(condition: flexform.type, then: flexform.type, else: 'info')}</f:variable>
     <div class="lern-box glass-card mb-4" data-type="{boxType}">
         <div class="lern-box-header">
             <f:if condition="{boxType} == 'info'">

@@ -15,10 +15,68 @@
         </f:if>
         <div class="quickref-box-body">
             <div class="table-responsive">
-                <f:format.html>{data.bodytext}</f:format.html>
+                <f:if condition="{flexform.rows}">
+                    <table class="{flexform.tableStyle}">
+                        <f:for each="{flexform.rows}" as="row" iteration="iterator">
+                            <f:if condition="{iterator.isFirst} && {flexform.hasHeader}">
+                                <f:then>
+                                    <thead>
+                                        <tr>
+                                            <th>{row.col1}</th>
+                                            <th>{row.col2}</th>
+                                            <f:if condition="{row.col3}">
+                                                <th>{row.col3}</th>
+                                            </f:if>
+                                            <f:if condition="{row.col4}">
+                                                <th>{row.col4}</th>
+                                            </f:if>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                </f:then>
+                                <f:else>
+                                    <f:if condition="{iterator.isFirst}">
+                                        <tbody>
+                                    </f:if>
+                                    <tr>
+                                        <td>{row.col1}</td>
+                                        <td>{row.col2}</td>
+                                        <f:if condition="{row.col3}">
+                                            <td>{row.col3}</td>
+                                        </f:if>
+                                        <f:if condition="{row.col4}">
+                                            <td>{row.col4}</td>
+                                        </f:if>
+                                    </tr>
+                                </f:else>
+                            </f:if>
+                            <f:if condition="{iterator.isFirst} == 0">
+                                <tr>
+                                    <td>{row.col1}</td>
+                                    <td>{row.col2}</td>
+                                    <f:if condition="{row.col3}">
+                                        <td>{row.col3}</td>
+                                    </f:if>
+                                    <f:if condition="{row.col4}">
+                                        <td>{row.col4}</td>
+                                    </f:if>
+                                </tr>
+                            </f:if>
+                        </f:for>
+                        </tbody>
+                    </table>
+                </f:if>
+                <f:if condition="{flexform.rows}">
+                    <f:else>
+                        <p class="text-muted"><em>Keine Tabellenzeilen konfiguriert. Bitte füge Zeilen über die Einstellungen hinzu.</em></p>
+                    </f:else>
+                </f:if>
             </div>
         </div>
     </div>
 </f:section>
 </html>
+
+
+
 

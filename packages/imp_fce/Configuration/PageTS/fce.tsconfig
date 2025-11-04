@@ -9,6 +9,7 @@ mod.wizards.newContentElement.wizardItems.fce {
         CType = fce_zitatelement
       }
     }
+
     fce_codebox {
       iconIdentifier = codebox
       title = Code Box
@@ -73,6 +74,22 @@ mod.wizards.newContentElement.wizardItems.fce {
         CType = fce_sectionheading
       }
     }
+    fce_accordion {
+      iconIdentifier = content-accordion
+      title = Accordion
+      description = Aufklappbares Akkordeon-Element
+      tt_content_defValues {
+        CType = fce_accordion
+      }
+    }
+    fce_explainerbox {
+      iconIdentifier = content-text
+      title = Explainer Box
+      description = Erklärblock mit optionalem Bild
+      tt_content_defValues {
+        CType = fce_explainerbox
+      }
+    }
   }
-  show := addToList(fce_zitatelement,fce_codebox,fce_lernbox,fce_examplebox,fce_commandbox,fce_quickrefbox,fce_stepbystepbox,fce_comparisonbox,fce_sectionheading)
+  show := addToList(fce_zitatelement,fce_codebox,fce_lernbox,fce_examplebox,fce_commandbox,fce_quickrefbox,fce_stepbystepbox,fce_comparisonbox,fce_sectionheading,fce_accordion,fce_explainerbox)
 }

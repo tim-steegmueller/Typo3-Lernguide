@@ -14,26 +14,42 @@
         </f:if>
         <div class="comparison-box-body">
             <div class="row g-3">
+                <!-- Linke Spalte (Vorher/Falsch) -->
                 <div class="col-md-6">
                     <div class="comparison-side before">
                         <div class="comparison-label">
-                            <i class="bi bi-x-circle text-danger"></i>
-                            <strong>Vorher / Falsch</strong>
+                            <i class="bi bi-{flexform.leftIcon -> f:if(condition: flexform.leftIcon, then: flexform.leftIcon, else: 'x-circle')} text-danger"></i>
+                            <strong>{flexform.leftTitle -> f:if(condition: flexform.leftTitle, then: flexform.leftTitle, else: 'Vorher / Falsch')}</strong>
                         </div>
                         <div class="comparison-content">
-                            <f:format.html>{data.bodytext}</f:format.html>
+                            <f:if condition="{flexform.leftContent}">
+                                <f:then>
+                                    <f:format.html>{flexform.leftContent}</f:format.html>
+                                </f:then>
+                                <f:else>
+                                    <p class="text-muted"><em>Bitte Inhalt in den Einstellungen hinzufügen.</em></p>
+                                </f:else>
+                            </f:if>
                         </div>
                     </div>
                 </div>
+                
+                <!-- Rechte Spalte (Nachher/Richtig) -->
                 <div class="col-md-6">
                     <div class="comparison-side after">
                         <div class="comparison-label">
-                            <i class="bi bi-check-circle text-success"></i>
-                            <strong>Nachher / Richtig</strong>
+                            <i class="bi bi-{flexform.rightIcon -> f:if(condition: flexform.rightIcon, then: flexform.rightIcon, else: 'check-circle')} text-success"></i>
+                            <strong>{flexform.rightTitle -> f:if(condition: flexform.rightTitle, then: flexform.rightTitle, else: 'Nachher / Richtig')}</strong>
                         </div>
                         <div class="comparison-content">
-                            <!-- Für zweite Spalte müsste man FlexForm verwenden -->
-                            <p class="text-muted"><em>Zweite Spalte via FlexForm konfigurierbar</em></p>
+                            <f:if condition="{flexform.rightContent}">
+                                <f:then>
+                                    <f:format.html>{flexform.rightContent}</f:format.html>
+                                </f:then>
+                                <f:else>
+                                    <p class="text-muted"><em>Bitte Inhalt in den Einstellungen hinzufügen.</em></p>
+                                </f:else>
+                            </f:if>
                         </div>
                     </div>
                 </div>
@@ -42,4 +58,7 @@
     </div>
 </f:section>
 </html>
+
+
+
 

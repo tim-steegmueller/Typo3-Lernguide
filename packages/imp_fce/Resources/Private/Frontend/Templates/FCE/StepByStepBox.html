@@ -5,17 +5,31 @@
 
 <f:layout name="FCEDefault"/>
 <f:section name="Main">
-    <div class="stepbystep-box glass-card mb-4">
+    <div class="stepbox glass-card mb-4">
         <f:if condition="{data.header}">
-            <div class="stepbystep-box-header">
-                <i class="bi bi-list-ol"></i>
-                <span class="stepbystep-box-title">{data.header}</span>
-            </div>
+            <h3 class="stepbox-title">
+                <i class="bi bi-list-ol me-2"></i>
+                {data.header}
+            </h3>
         </f:if>
-        <div class="stepbystep-box-body">
-            <f:format.html>{data.bodytext}</f:format.html>
-        </div>
+        
+        <f:if condition="{flexform.steps}">
+            <ol class="stepbox-list list-group list-group-numbered">
+                <f:for each="{flexform.steps -> f:format.raw() -> f:split(separator: '\n')}" as="step">
+                    <f:if condition="{step -> f:format.trim()}">
+                        <li class="list-group-item">
+                            <f:format.nl2br>{step -> f:format.trim()}</f:format.nl2br>
+                        </li>
+                    </f:if>
+                </f:for>
+            </ol>
+        </f:if>
     </div>
 </f:section>
 </html>
+
+
+
+
+
 

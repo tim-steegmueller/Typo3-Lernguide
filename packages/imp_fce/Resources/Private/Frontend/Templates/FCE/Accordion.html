@@ -1,56 +1,52 @@
-{namespace impbase=Imp\ImpBase\ViewHelpers}
-{namespace sms=SMS\SmsResponsiveImages\ViewHelpers}
 <html
         xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
         f:schemaLocation="https://fluidtypo3.org/schemas/fluid-master.xsd"
-        xmlns:v="http://typo3.org/ns/FluidTYPO3/Vhs/ViewHelpers"
-        v:schemaLocation="https://fluidtypo3.org/schemas/vhs-master.xsd"
         data-namespace-typo3-fluid="true">
 
 <f:layout name="FCEDefault"/>
 <f:section name="Main">
-    <div class="fce-accordion wow ">
-        <div class="accordion accordion-flush wow animation-delay fadeInUp" id="accordion-{data.uid}">
-            <f:for as="listelement" each="{flexform.list}" iteration="iterator">
-                <f:if condition="{iterator.isFirst}">
-                    <span class="divider-span"></span>
+    <div class="accordion-box mb-4">
+        <f:if condition="{data.header}">
+            <h3 class="accordion-box-title mb-3">
+                <i class="bi bi-list-ul"></i> {data.header}
+            </h3>
                 </f:if>
+        
+        <f:if condition="{flexform.items}">
+            <f:then>
+                <div class="{flexform.accordionStyle -> f:if(condition: flexform.accordionStyle, then: flexform.accordionStyle, else: 'accordion')}" id="accordion-{data.uid}">
+                    <f:for each="{flexform.items}" as="item" iteration="iterator">
                 <div class="accordion-item">
-                    <h2 class="accordion-header" id="flush-heading-{iterator.index}">
-                        <button class="accordion-button collapsed d-flex align-items-center" type="button"
+                            <h2 class="accordion-header" id="heading-{data.uid}-{iterator.index}">
+                                <button class="accordion-button{f:if(condition: '{iterator.isFirst} && {flexform.firstOpen}', else: ' collapsed')}" 
+                                        type="button"
                                 data-bs-toggle="collapse"
-                                data-bs-target="#flush-{data.uid}-{iterator.index}"
-                                aria-controls="flush-{data.uid}-{iterator.index}">
-                                <span class="icon-tooth-white collapsed me-2" data-bs-toggle="collapse"
-                                      data-bs-target="#flush-{data.uid}-{iterator.index}"
-                                      aria-controls="flush-{data.uid}-{iterator.index}"></span>
-                            <span class="ms-2">{listelement.element.headline}</span>
+                                        data-bs-target="#collapse-{data.uid}-{iterator.index}"
+                                        aria-expanded="{f:if(condition: '{iterator.isFirst} && {flexform.firstOpen}', then: 'true', else: 'false')}"
+                                        aria-controls="collapse-{data.uid}-{iterator.index}">
+                                    <f:if condition="{item.icon}">
+                                        <i class="bi bi-{item.icon} me-2"></i>
+                                    </f:if>
+                                    {item.title}
                         </button>
                     </h2>
-                    <div id="flush-{data.uid}-{iterator.index}" class="accordion-collapse collapse"
-                         aria-labelledby="flush-heading-{iterator.index}" data-bs-parent="#accordion-{data.uid}">
+                            <div id="collapse-{data.uid}-{iterator.index}" 
+                                 class="accordion-collapse collapse{f:if(condition: '{iterator.isFirst} && {flexform.firstOpen}', then: ' show')}"
+                                 aria-labelledby="heading-{data.uid}-{iterator.index}"
+                                 data-bs-parent="#accordion-{data.uid}">
                         <div class="accordion-body">
-                            <div class="row align-items-center" >
-                                <div class="col-12 col-md-7 text-center text-md-start">
-                                    {listelement.element.content -> f:format.html()}
+                                    <f:format.html>{item.content}</f:format.html>
                                 </div>
-                                <f:if condition="{listelement.element.link}">
-                                    <f:then>
-                                        <div class="col-12 col-md-5 text-center text-md-end">
-                                            <a href="{f:uri.typolink(parameter:'{listelement.element.link}')}"
-                                               class="link-decoration">{listelement.element.linktext}</a>
-                                        </div>
-                                    </f:then>
-                                </f:if>
                             </div>
                         </div>
-                    </div>
+                    </f:for>
                 </div>
-                <span class="divider-span"></span>
-            </f:for>
-        </div>
+            </f:then>
+            <f:else>
+                <p class="text-muted"><em>Keine Accordion-Items konfiguriert. Bitte füge Items über die Einstellungen hinzu.</em></p>
+            </f:else>
+        </f:if>
     </div>
-
 </f:section>
 
 </html>

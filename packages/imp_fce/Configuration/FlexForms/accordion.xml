@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<T3DataStructure>
+  <sheets>
+    <sDEF>
+      <ROOT>
+        <TCEforms>
+          <sheetTitle>Accordion-Einstellungen</sheetTitle>
+        </TCEforms>
+        <type>array</type>
+        <el>
+          <!-- Accordion Style -->
+          <accordionStyle>
+            <label>Accordion-Style</label>
+            <config>
+              <type>select</type>
+              <renderType>selectSingle</renderType>
+              <items type="array">
+                <numIndex index="0" type="array">
+                  <numIndex index="0">Standard</numIndex>
+                  <numIndex index="1">accordion</numIndex>
+                </numIndex>
+                <numIndex index="1" type="array">
+                  <numIndex index="0">Flush (ohne Rahmen)</numIndex>
+                  <numIndex index="1">accordion accordion-flush</numIndex>
+                </numIndex>
+              </items>
+              <default>accordion</default>
+            </config>
+          </accordionStyle>
+
+          <!-- Erstes Item standardmäßig geöffnet -->
+          <firstOpen>
+            <label>Erstes Item geöffnet</label>
+            <config>
+              <type>check</type>
+              <default>1</default>
+            </config>
+          </firstOpen>
+
+          <!-- Accordion Items (repeatable sections) -->
+          <items>
+            <title>Accordion Items</title>
+            <type>array</type>
+            <section>1</section>
+            <el>
+              <item>
+                <title>Accordion Item</title>
+                <type>array</type>
+                <el>
+                  <title>
+                    <label>Titel</label>
+                    <config>
+                      <type>input</type>
+                      <size>50</size>
+                      <eval>trim,required</eval>
+                    </config>
+                  </title>
+                  <content>
+                    <label>Inhalt</label>
+                    <config>
+                      <type>text</type>
+                      <cols>40</cols>
+                      <rows>8</rows>
+                      <enableRichtext>1</enableRichtext>
+                      <richtextConfiguration>default</richtextConfiguration>
+                    </config>
+                  </content>
+                  <icon>
+                    <label>Icon (optional)</label>
+              <config>
+                      <type>input</type>
+                      <size>20</size>
+                      <placeholder>z.B. bi-info-circle</placeholder>
+                      <eval>trim</eval>
+              </config>
+                  </icon>
+                </el>
+              </item>
+            </el>
+          </items>
+        </el>
+      </ROOT>
+    </sDEF>
+  </sheets>
+</T3DataStructure>

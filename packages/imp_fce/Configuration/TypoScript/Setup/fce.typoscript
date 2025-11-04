@@ -1,101 +1,112 @@
 lib.contentElement {
-    templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/
-    layoutRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Layouts/
-    partialRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Partials/
+    templateRootPaths.10 = EXT:imp_fce/Resources/Private/Frontend/Templates/FCE/
+    layoutRootPaths.10   = EXT:imp_fce/Resources/Private/Frontend/Layouts/
+    partialRootPaths.10  = EXT:imp_fce/Resources/Private/Frontend/Partials/
 }
 
 tt_content {
-    # Zitat Element
-    fce_zitatelement =< lib.contentElement
-    fce_zitatelement {
-        templateName = FCE/ZitatElement
+    fce_accordion      =< lib.contentElement
+    fce_accordion.templateName      = Accordion
 
+    fce_codebox        =< lib.contentElement
+    fce_codebox.templateName        = CodeBox
+
+    fce_commandbox     =< lib.contentElement
+    fce_commandbox.templateName     = CommandBox
+
+    fce_comparisonbox  =< lib.contentElement
+    fce_comparisonbox.templateName  = ComparisonBox
+
+    fce_date           =< lib.contentElement
+    fce_date.templateName           = Date
+
+    fce_doctortile     =< lib.contentElement
+    fce_doctortile.templateName     = DoctorTile
+
+    fce_examplebox     =< lib.contentElement
+    fce_examplebox.templateName     = ExampleBox
+
+    fce_explainerbox   =< lib.contentElement
+    fce_explainerbox.templateName   = ExplainerBox
+    fce_explainerbox {
         dataProcessing {
-            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
-            1 {
-                options {
-                    if.isTrue.field = pi_flexform
-                    fieldName = pi_flexform
-                }
+            10 = TYPO3\CMS\Frontend\DataProcessing\FilesProcessor
+            10 {
+                references.fieldName = image
+                as = images
             }
         }
     }
 
-    # Code Box
-    fce_codebox =< lib.contentElement
-    fce_codebox {
-        templateName = FCE/CodeBox
+    fce_fullimage      =< lib.contentElement
+    fce_fullimage.templateName      = FullImage
 
-        dataProcessing {
-            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
-            1 {
-                options {
-                    if.isTrue.field = pi_flexform
-                    fieldName = pi_flexform
-                }
-            }
-        }
-    }
+    fce_imagetext      =< lib.contentElement
+    fce_imagetext.templateName      = ImageText
 
-    # Lern Box
-    fce_lernbox =< lib.contentElement
+    fce_infobanner     =< lib.contentElement
+    fce_infobanner.templateName     = InfoBanner
+
+    fce_lernbox        =< lib.contentElement
+    fce_lernbox.templateName        = LernBox
     fce_lernbox {
-        templateName = FCE/LernBox
-
         dataProcessing {
-            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
-            1 {
-                options {
-                    if.isTrue.field = pi_flexform
-                    fieldName = pi_flexform
-                }
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
             }
         }
     }
 
-    # Example Box
-    fce_examplebox =< lib.contentElement
-    fce_examplebox {
-        templateName = FCE/ExampleBox
-    }
+    fce_quickrefbox    =< lib.contentElement
+    fce_quickrefbox.templateName    = QuickRefBox
 
-    # Section Heading (H2 with Anchor)
     fce_sectionheading =< lib.contentElement
+    fce_sectionheading.templateName = SectionHeading
     fce_sectionheading {
-        templateName = FCE/SectionHeading
-
         dataProcessing {
-            1 = Imp\ImpFce\DataProcessing\FlexFormProcessor
-            1 {
-                options {
-                    if.isTrue.field = pi_flexform
-                    fieldName = pi_flexform
-                }
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
             }
         }
     }
 
-    # Command Box
-    fce_commandbox =< lib.contentElement
-    fce_commandbox {
-        templateName = FCE/CommandBox
-    }
+    fce_slideshow      =< lib.contentElement
+    fce_slideshow.templateName      = SlideShow
 
-    # Quick Reference Box
-    fce_quickrefbox =< lib.contentElement
-    fce_quickrefbox {
-        templateName = FCE/QuickRefBox
-    }
+    fce_startpageimage =< lib.contentElement
+    fce_startpageimage.templateName = StartpageImage
 
-    # Step by Step Box
-    fce_stepbystepbox =< lib.contentElement
+    fce_stepbystepbox  =< lib.contentElement
+    fce_stepbystepbox.templateName  = StepByStepBox
     fce_stepbystepbox {
-        templateName = FCE/StepByStepBox
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
     }
 
-    # Comparison Box
-    fce_comparisonbox =< lib.contentElement
-    fce_comparisonbox {
-        templateName = FCE/ComparisonBox
+    fce_teamtile       =< lib.contentElement
+    fce_teamtile.templateName       = TeamTile
+
+    fce_tile           =< lib.contentElement
+    fce_tile.templateName           = Tile
+
+    fce_zitatelement   =< lib.contentElement
+    fce_zitatelement.templateName   = ZitatElement
+    fce_zitatelement {
+        dataProcessing {
+            10 = TYPO3\CMS\Frontend\DataProcessing\FlexFormProcessor
+            10 {
+                fieldName = pi_flexform
+                as = flexform
+            }
+        }
     }
 }
