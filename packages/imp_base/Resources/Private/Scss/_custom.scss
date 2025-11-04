@@ -27,74 +27,156 @@ footer {
   margin-top: auto;
 }
 
-// Navigation
+// Navigation - Modern & Glassmorphic
 .site-navbar {
-  background: linear-gradient(135deg, #0f172a 0%, #101828 100%);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.97) 0%, rgba(16, 24, 40, 0.98) 100%);
   position: sticky;
   top: 0;
   z-index: 1000;
-  padding: 0.85rem 0;
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
+  padding: 1rem 0;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 
   .container {
-    max-width: 1200px;
+    max-width: 1280px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 2.5rem;
+    gap: 3rem;
   }
 }
 
+// Brand Logo
 .site-navbar__brand {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--primary-light);
+  color: white;
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(99, 102, 241, 0.15));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
 
   &:hover {
     color: white;
+    transform: translateY(-2px);
+
+    &::before {
+      opacity: 1;
+    }
+
+    .site-navbar__brand-icon {
+      transform: rotate(-10deg) scale(1.1);
+    }
   }
 }
 
+.site-navbar__brand-icon {
+  font-size: 1.6rem;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  filter: drop-shadow(0 2px 4px rgba(59, 130, 246, 0.3));
+}
+
+.site-navbar__brand-text {
+  position: relative;
+  z-index: 1;
+}
+
+// Navigation Links
 .site-navbar__links {
   display: flex;
-  gap: 1.75rem;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.site-navbar .nav-link {
-  color: rgba(226, 232, 240, 0.78);
+.site-navbar__link {
+  color: rgba(226, 232, 240, 0.85);
   text-decoration: none;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  transition: color 0.3s ease;
+  font-size: 0.95rem;
+  letter-spacing: 0.005em;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: inline-block;
 
-  &.active,
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0.5rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #6366f1);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
   &:hover {
     color: white;
+    background: rgba(59, 130, 246, 0.12);
+    transform: translateY(-2px);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &.active {
+    color: white;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(99, 102, 241, 0.15));
+    font-weight: 600;
+
+    &::after {
+      transform: scaleX(1);
+      background: linear-gradient(90deg, #60a5fa, #818cf8);
+    }
   }
 }
 
-.site-navbar .navbar-toggler {
-  border: 1px solid rgba(226, 232, 240, 0.28);
-  padding: 0.35rem 0.55rem;
-  border-radius: 10px;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+// Mobile Toggler
+.site-navbar__toggler {
+  border: 1px solid rgba(226, 232, 240, 0.15);
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+  background: rgba(59, 130, 246, 0.08);
+  transition: all 0.3s ease;
 
   &:focus {
-    box-shadow: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.3);
   }
 
   &:hover {
-    border-color: rgba(226, 232, 240, 0.6);
-    transform: translateY(-1px);
+    border-color: rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px);
   }
 }
 
 .site-navbar .navbar-toggler-icon {
-  filter: brightness(1.4);
+  filter: brightness(1.6);
 }
 
 // Hero Section
@@ -786,8 +868,47 @@ footer.site {
 
 // Responsive
 @media (max-width: 992px) {
+  .site-navbar {
+    padding: 0.85rem 0;
+
+    .container {
+      gap: 2rem;
+    }
+  }
+
+  .site-navbar__brand {
+    font-size: 1.2rem;
+    padding: 0.4rem 0.8rem;
+
+    &__icon {
+      font-size: 1.4rem;
+    }
+  }
+
   .site-navbar__links {
-    gap: 1.25rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.5rem 0;
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 12px;
+    margin-top: 1rem;
+  }
+
+  .site-navbar__link {
+    text-align: center;
+    padding: 0.75rem 1.5rem;
+
+    &::after {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%) scaleX(0);
+      width: 60%;
+    }
+
+    &:hover::after,
+    &.active::after {
+      transform: translateX(-50%) scaleX(1);
+    }
   }
 }
 

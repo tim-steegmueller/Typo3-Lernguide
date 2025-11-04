@@ -1,9 +1,12 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
 <nav class="navbar navbar-expand-lg navbar-dark site-navbar">
   <div class="container">
-    <a class="navbar-brand site-navbar__brand" href="/">Tim Steegmüllers Lernguide</a>
+    <a class="navbar-brand site-navbar__brand" href="/">
+      <span class="site-navbar__brand-icon">📚</span>
+      <span class="site-navbar__brand-text">Tim Steegmüllers Lernguide</span>
+    </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <button class="navbar-toggler site-navbar__toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -11,8 +14,8 @@
       <ul class="navbar-nav ms-auto site-navbar__links">
         <f:for each="{menuMain}" as="menuItem">
           <li class="nav-item">
-            <a class="nav-link{f:if(condition: menuItem.active, then: ' active', else: '')}" aria-current="page" href="{menuItem.link}">
-              {menuItem.title}
+            <a class="nav-link site-navbar__link{f:if(condition: menuItem.active, then: ' active', else: '')}" aria-current="page" href="{menuItem.link}">
+              <span class="site-navbar__link-text">{menuItem.title}</span>
             </a>
           </li>
         </f:for>
