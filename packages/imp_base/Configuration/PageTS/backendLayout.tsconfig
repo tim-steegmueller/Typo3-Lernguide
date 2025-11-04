@@ -119,23 +119,30 @@ mod.web_layout {
             }
         }
         study_guide {
-            title = TYPO3 Study Guide
+            title = Study Guide
             config {
                 backend_layout {
-                    colCount = 1
+                    colCount = 12
                     rowCount = 1
                     rows {
                         1 {
                             columns {
                                 1 {
-                                    name = Study Guide Content
+                                    name = Hauptinhalt
                                     colPos = 0
+                                    colspan = 9
+                                }
+                                2 {
+                                    name = Sidebar (optional)
+                                    colPos = 1
+                                    colspan = 3
                                 }
                             }
                         }
                     }
                 }
             }
+            icon = EXT:backend/Resources/Public/Images/BackendLayouts/default.svg
         }
         startseite {
             title = Startseite

@@ -1,1 +1,2 @@
 @import 'EXT:imp_base/Configuration/PageTS/backendLayout.tsconfig'
+@import 'EXT:imp_base/Configuration/PageTS/page.tsconfig'

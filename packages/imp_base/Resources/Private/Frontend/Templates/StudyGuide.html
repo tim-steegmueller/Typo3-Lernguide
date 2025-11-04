@@ -4,12 +4,34 @@
 <f:section name="Content">
     <div class="study-guide-wrapper">
         <div class="container">
-            <h1>TYPO3 Study Guide</h1>
-            <p class="lead">Dein kompletter Spickzettel für TYPO3 11.5 LTS</p>
+            <!-- Dynamischer Seitentitel aus Backend -->
+            <f:if condition="{data.title}">
+                <div class="page-header mb-4">
+                    <h1 class="display-4">{data.title}</h1>
+                    <f:if condition="{data.subtitle}">
+                        <p class="lead text-muted">{data.subtitle}</p>
+                    </f:if>
+                </div>
+            </f:if>
 
-            <!-- Inhalt aus dem Backend (FCEs wie LernBox, CodeBox, ExampleBox, etc.) -->
-            <div class="content-wrapper mt-5">
-                {contentMain -> f:format.raw()}
+            <div class="row g-4">
+                <!-- Hauptinhalt - nimmt volle Breite wenn keine Sidebar da ist -->
+                <div class="col-12{f:if(condition: col2, then: ' col-lg-9')}">
+                    <div class="content-main">
+                        {col1 -> f:format.raw()}
+                    </div>
+                </div>
+
+                <!-- Sidebar - wird nur gerendert wenn Inhalt vorhanden -->
+                <f:if condition="{col2}">
+                    <div class="col-12 col-lg-3">
+                        <div class="sidebar-wrapper sticky-lg-top">
+                            <div class="sidebar-content">
+                                {col2 -> f:format.raw()}
+                            </div>
+                        </div>
+                    </div>
+                </f:if>
             </div>
         </div>
     </div>

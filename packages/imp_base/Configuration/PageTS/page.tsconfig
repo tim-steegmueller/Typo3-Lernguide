@@ -1,0 +1,39 @@
+# Aktiviere zusätzliche Seitenfelder für Redakteure
+TCEFORM.pages {
+    # Untertitel-Feld aktivieren (für Lead-Text)
+    subtitle {
+        disabled = 0
+    }
+
+    # Abstract-Feld aktivieren (als Alternative zu Subtitle)
+    abstract {
+        disabled = 0
+    }
+
+    # Keywords aktivieren (für SEO)
+    keywords {
+        disabled = 0
+    }
+
+    # Description aktivieren (für SEO Meta)
+    description {
+        disabled = 0
+    }
+
+    # Autor-Feld aktivieren
+    author {
+        disabled = 0
+    }
+
+    # E-Mail des Autors
+    author_email {
+        disabled = 0
+    }
+}
+
+# Mache die Felder im Backend sichtbarer
+mod.web_layout.tt_content.preview {
+    # Zeige Vorschau für Content-Elemente
+    textpic.previewMode = 1
+}
+

@@ -141,11 +141,27 @@ page {
                 renderObj < tt_content
             }
 
-            col1 < styles.content.get
-            col1.select.where = colPos = 0
+            col1 = CONTENT
+            col1 {
+                table = tt_content
+                select {
+                    pidInList = this
+                    orderBy = sorting
+                    where = colPos = 0
+                }
+                renderObj < tt_content
+            }
 
-            col2 < styles.content.get
-            col2.select.where = colPos = 1
+            col2 = CONTENT
+            col2 {
+                table = tt_content
+                select {
+                    pidInList = this
+                    orderBy = sorting
+                    where = colPos = 1
+                }
+                renderObj < tt_content
+            }
 
             contentPos1 = CONTENT
             contentPos1 {
@@ -292,21 +308,5 @@ page {
         studyguide = EXT:imp_base/Resources/Public/Js/studyguide.js
     }
 
-    # Temporary debug: render all fce_lernbox elements on current page
-    20 = CONTENT
-    20 {
-        table = tt_content
-        select {
-            pidInList = this
-            where = CType = 'fce_lernbox' AND deleted = 0 AND hidden = 0
-            orderBy = sorting
-        }
-        renderObj < tt_content
-    }
-    # TEMP DEBUG: render specific tt_content by UID (from anchor #c29)
-    25 = RECORDS
-    25 {
-        tables = tt_content
-        source = 29
-    }
+    # (removed) temporary debug rendering of LernBox/content after main output
 }
